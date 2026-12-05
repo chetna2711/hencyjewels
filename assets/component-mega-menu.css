@@ -1,0 +1,581 @@
+.mega-menu {
+  position: static;
+}
+
+header-menu {
+  display: block;
+}
+
+.mega-menu__content {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border: 1px solid var(--hency-border-subtle, rgba(197, 160, 89, 0.32)) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 24px 60px -8px rgba(26, 15, 10, 0.16), 0 6px 20px rgba(0, 0, 0, 0.05) !important;
+  left: 50% !important;
+  right: auto !important;
+  top: calc(100% + 6px) !important;
+  width: min(var(--mega-menu-custom-width, var(--mega-menu-max-width, 1180px)), calc(100vw - 3.2rem)) !important;
+  max-width: calc(100vw - 3.2rem) !important;
+  overflow-y: auto;
+  padding: 3rem 3.5rem !important;
+  position: absolute;
+  z-index: 1000 !important;
+  box-sizing: border-box !important;
+}
+
+/* Full-width mode if enabled in customizer */
+.mega-menu--full-width .mega-menu__content {
+  left: 0 !important;
+  right: 0 !important;
+  top: 100% !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  border-radius: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+}
+
+/* Hover bridge: bridges any gap between header nav items and dropdown content */
+.mega-menu__content::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  height: 24px;
+  background: transparent;
+  pointer-events: auto;
+  z-index: 1001;
+}
+
+.shopify-section-header-sticky .mega-menu__content {
+  max-height: calc(100vh - var(--header-bottom-position-desktop, 20rem) - 4rem);
+}
+
+.header-wrapper--border-bottom .mega-menu__content {
+  border-top: 1px solid var(--hency-border-subtle, rgba(197, 160, 89, 0.32)) !important;
+}
+
+.js .mega-menu__content {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -12px);
+  transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.22s;
+}
+
+.js .mega-menu--full-width .mega-menu__content {
+  transform: translateY(-12px);
+}
+
+.mega-menu[open] .mega-menu__content {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: translate(-50%, 0) !important;
+  z-index: 1000 !important;
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+}
+
+.mega-menu--full-width[open] .mega-menu__content {
+  transform: translateY(0) !important;
+}
+
+.mega-menu__list {
+  display: grid;
+  gap: 1.8rem 4rem;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  list-style: none;
+}
+
+.mega-menu__link {
+  color: rgba(var(--color-foreground), 0.75);
+  display: block;
+  line-height: calc(1 + 0.3 / var(--font-body-scale));
+  padding-bottom: 0.6rem;
+  padding-top: 0.6rem;
+  text-decoration: none;
+  transition: text-decoration var(--duration-short) ease;
+  word-wrap: break-word;
+}
+
+.mega-menu__link--level-2 {
+  font-weight: bold;
+}
+
+.header--top-center .mega-menu__list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  column-gap: 0;
+}
+
+.header--top-center .mega-menu__list > li {
+  width: 16%;
+  padding-right: 2.4rem;
+}
+
+.mega-menu__link:hover,
+.mega-menu__link--active {
+  color: var(--hency-gold, #c5a059);
+  text-decoration: none;
+}
+
+.mega-menu .mega-menu__list--condensed {
+  display: block;
+}
+
+.mega-menu__list--condensed .mega-menu__link {
+  font-weight: normal;
+}
+
+/* Browse Categories button */
+.header__browse-categories-wrapper {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.header__browse-categories-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.8rem 1.6rem;
+  margin-right: 1.6rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  line-height: 1;
+}
+
+.header__browse-categories-icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--hency-gold, #c5a059);
+}
+
+.header__browse-categories-caret {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.2rem;
+  opacity: 0.8;
+}
+
+/* 1. Theme Header (Minimal clean text & gold arrow - matches reference screenshot) */
+.header__browse-categories-btn--theme_header {
+  background-color: transparent;
+  border: none;
+  padding-left: 0;
+  color: rgb(var(--color-foreground));
+}
+
+.header__browse-categories-btn--theme_header:hover {
+  background-color: transparent;
+  color: var(--hency-gold, #c5a059);
+}
+
+.header__browse-categories-btn--theme_header:hover .header__browse-categories-caret {
+  transform: translateY(2px);
+}
+
+/* 2. Hency Gold Solid */
+.header__browse-categories-btn--gold_solid {
+  background-color: var(--hency-gold, #c5a059);
+  color: #ffffff;
+  border: 1px solid var(--hency-gold, #c5a059);
+  border-radius: 4px;
+}
+
+.header__browse-categories-btn--gold_solid .header__browse-categories-icon,
+.header__browse-categories-btn--gold_solid .header__browse-categories-caret {
+  color: #ffffff;
+}
+
+.header__browse-categories-btn--gold_solid:hover {
+  background-color: var(--hency-gold-dark, #9f7d37);
+  border-color: var(--hency-gold-dark, #9f7d37);
+  color: #ffffff;
+}
+
+/* 3. Hency Gold Outline */
+.header__browse-categories-btn--gold_outline {
+  background-color: transparent;
+  color: var(--hency-gold, #c5a059);
+  border: 1px solid var(--hency-gold, #c5a059);
+  border-radius: 4px;
+}
+
+.header__browse-categories-btn--gold_outline .header__browse-categories-icon,
+.header__browse-categories-btn--gold_outline .header__browse-categories-caret {
+  color: var(--hency-gold, #c5a059);
+}
+
+.header__browse-categories-btn--gold_outline:hover {
+  background-color: var(--hency-gold, #c5a059);
+  color: #ffffff;
+}
+
+.header__browse-categories-btn--gold_outline:hover .header__browse-categories-icon,
+.header__browse-categories-btn--gold_outline:hover .header__browse-categories-caret {
+  color: #ffffff;
+}
+
+/* 4. Charcoal Solid */
+.header__browse-categories-btn--charcoal_solid {
+  background-color: var(--hency-charcoal, #1a1a1a);
+  color: #ffffff;
+  border: 1px solid var(--hency-charcoal, #1a1a1a);
+  border-radius: 4px;
+}
+
+.header__browse-categories-btn--charcoal_solid .header__browse-categories-icon,
+.header__browse-categories-btn--charcoal_solid .header__browse-categories-caret {
+  color: var(--hency-gold, #c5a059);
+}
+
+.header__browse-categories-btn--charcoal_solid:hover {
+  background-color: var(--hency-gold, #c5a059);
+  border-color: var(--hency-gold, #c5a059);
+  color: #ffffff;
+}
+
+.header__browse-categories-btn--charcoal_solid:hover .header__browse-categories-icon,
+.header__browse-categories-btn--charcoal_solid:hover .header__browse-categories-caret {
+  color: #ffffff;
+}
+
+/* Compact width for simple single-column menus (e.g. Offers) */
+.mega-menu__content:has(.mega-menu__list--single-col) {
+  width: min(68rem, calc(100vw - 3.2rem)) !important;
+  padding: 2.4rem 2.8rem !important;
+}
+
+.mega-menu__content:has(.mega-menu__list--single-col:only-child),
+.mega-menu__content:not(:has(.mega-menu__promo)):has(.mega-menu__list--single-col) {
+  width: min(34rem, calc(100vw - 3.2rem)) !important;
+  padding: 1.8rem 2rem !important;
+}
+
+/* Mega menu with promo card layout */
+.mega-menu__inner {
+  max-width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  width: 100% !important;
+}
+
+.mega-menu__inner--with-promo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--promo-card-width, 32rem);
+  gap: 2.8rem 3.6rem;
+  align-items: stretch;
+}
+
+/* Multi-category menus with sublinks: Exactly 4 columns per row before promo image */
+.mega-menu__inner--with-promo .mega-menu__list,
+.mega-menu__inner--with-promo .mega-menu__list--with-sublinks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 2.4rem 2.8rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+@media screen and (max-width: 1199px) and (min-width: 990px) {
+  .mega-menu__inner--with-promo .mega-menu__list,
+  .mega-menu__inner--with-promo .mega-menu__list--with-sublinks {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 2rem 2.2rem;
+  }
+}
+
+/* Single vertical column for menus with NO child submenus (e.g. Offers: Combo Offers, Under ₹999, Under ₹1999) */
+.mega-menu__list--single-col,
+.mega-menu__inner--with-promo .mega-menu__list--single-col {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.mega-menu__single-col-item {
+  list-style: none;
+}
+
+.mega-menu__single-col-link {
+  font-family: var(--font-heading-family);
+  font-size: 1.35rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #1a1a1a;
+  text-decoration: none !important;
+  display: block;
+  padding: 0.8rem 1.2rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  line-height: 1.3;
+}
+
+.mega-menu__single-col-link:hover,
+.mega-menu__single-col-link--active {
+  background: rgba(197, 160, 89, 0.08);
+  color: var(--hency-gold, #c5a059) !important;
+  padding-left: 1.5rem;
+  text-decoration: none !important;
+}
+
+.mega-menu__inner--with-promo:has(.mega-menu__list--single-col) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--promo-card-width, 30rem);
+  gap: 2.8rem 3.5rem;
+  align-items: center;
+}
+
+.mega-menu__inner--with-promo:has(.mega-menu__list--single-col) .mega-menu__promo-banner {
+  min-height: 24rem;
+}
+
+.mega-menu__column {
+  display: flex;
+  flex-direction: column;
+}
+
+.mega-menu__link--level-2 {
+  font-family: var(--font-heading-family);
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #1a1a1a;
+  padding-bottom: 0.7rem;
+  margin-bottom: 0.8rem;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.28);
+  text-decoration: none !important;
+  display: block;
+  line-height: 1.25;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.mega-menu__link--level-2:hover {
+  color: var(--hency-gold, #c5a059) !important;
+  border-bottom-color: var(--hency-gold, #c5a059) !important;
+  text-decoration: none !important;
+}
+
+.mega-menu__sublist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.mega-menu__sublist a {
+  font-size: 1.32rem;
+  color: rgba(30, 20, 15, 0.72);
+  text-decoration: none !important;
+  display: inline-block;
+  padding: 0.3rem 0;
+  transition: all 0.2s ease;
+  line-height: 1.38;
+}
+
+.mega-menu__sublist a:hover {
+  color: var(--hency-gold, #c5a059) !important;
+  padding-left: 5px;
+  font-weight: 500;
+  text-decoration: none !important;
+}
+
+
+/* Mega Menu Promo Banner (Luxury Editorial Card) */
+.mega-menu__promo {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.mega-menu__promo-link {
+  display: block;
+  height: 100%;
+  text-decoration: none;
+}
+
+.mega-menu__promo-banner {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  height: 100%;
+  min-height: 28rem;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(197, 160, 89, 0.25);
+}
+
+.mega-menu__promo-banner:hover {
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.16);
+  transform: translateY(-2px);
+}
+
+/* Editorial Overlay Style (Text over Image) */
+.mega-menu__promo-banner--overlay {
+  justify-content: flex-end;
+  background-color: var(--hency-cream, #f6f3ed);
+}
+
+.mega-menu__promo-banner--overlay .mega-menu__promo-media {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.mega-menu__promo-banner--overlay .mega-menu__promo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.mega-menu__promo-banner--overlay:hover .mega-menu__promo-img {
+  transform: scale(1.06);
+}
+
+.mega-menu__promo-banner--overlay .mega-menu__promo-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(15, 9, 6, 0.05) 15%, rgba(15, 9, 6, 0.48) 55%, rgba(10, 5, 3, 0.9) 100%);
+  opacity: var(--overlay-op, 0.55);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.mega-menu__promo-banner--overlay .mega-menu__promo-content {
+  position: relative;
+  z-index: 3;
+  padding: 2.4rem 2.2rem;
+  color: #ffffff;
+}
+
+.mega-menu__promo-badge {
+  display: inline-block;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fce2a6;
+  background: rgba(197, 160, 89, 0.24);
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 0.35rem 0.9rem;
+  border-radius: 20px;
+  margin-bottom: 0.9rem;
+  width: fit-content;
+}
+
+.mega-menu__promo-title {
+  font-family: var(--font-heading-family);
+  font-size: clamp(1.9rem, 1.8vw, 2.3rem);
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0 0 0.6rem;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.mega-menu__promo-subtitle {
+  font-size: 1.3rem;
+  line-height: 1.45;
+  margin: 0 0 1.5rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.mega-menu__promo-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  background: #ffffff;
+  padding: 0.75rem 1.6rem;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  width: fit-content;
+}
+
+.mega-menu__promo-banner--overlay:hover .mega-menu__promo-cta {
+  background: var(--hency-gold, #c5a059);
+  color: #ffffff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(197, 160, 89, 0.4);
+}
+
+/* Card Box Style (Text below Image) */
+.mega-menu__promo-banner--card {
+  background: var(--hency-cream, #f6f3ed);
+  border: 1px solid var(--hency-border-subtle, rgba(197, 160, 89, 0.22));
+  padding: 1.5rem;
+  gap: 1.2rem;
+}
+
+.mega-menu__promo-banner--card .mega-menu__promo-media {
+  aspect-ratio: 4 / 3;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.mega-menu__promo-banner--card .mega-menu__promo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mega-menu__promo-banner--card .mega-menu__promo-title {
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-size: 1.7rem;
+  color: var(--hency-charcoal, #1a1a1a);
+}
+
+.mega-menu__promo-banner--card .mega-menu__promo-subtitle {
+  margin: 0.4rem 0 0;
+  font-size: 1.3rem;
+  color: rgba(26, 26, 26, 0.75);
+}
+
+.mega-menu__promo-banner--card .mega-menu__promo-cta {
+  display: inline-block;
+  margin-top: 0.8rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--hency-gold, #c5a059);
+}
+
