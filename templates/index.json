@@ -125,6 +125,41 @@
         "color_scheme": "scheme-4"
       }
     },
+    "blocks_Ht4EiY": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_60269e7_Pm6dg6": {
+          "type": "ai_gen_block_60269e7",
+          "name": "Scrolling announcements",
+          "settings": {
+            "enabled": true,
+            "message_1": "🎁 BUY 1 GET 1 FREE | Add 2 Products & Get 1 FREE!",
+            "link_1": "",
+            "message_2": "",
+            "link_2": "",
+            "message_3": "",
+            "link_3": "",
+            "message_4": "",
+            "link_4": "",
+            "message_5": "",
+            "link_5": "",
+            "desktop_width_percent": 100,
+            "scroll_duration": 60,
+            "font_size": 30,
+            "bar_height": 68,
+            "text_font": "bevan_n4",
+            "background_color": "#BB7137",
+            "text_color": "#000000",
+            "separator_color": "#B99A68"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_60269e7_Pm6dg6"
+      ],
+      "settings": {}
+    },
     "shop_by_category": {
       "type": "shop-by-category-circles",
       "blocks": {
@@ -900,6 +935,7 @@
   "order": [
     "1790507880011a075b",
     "hency_hero",
+    "blocks_Ht4EiY",
     "shop_by_category",
     "hency_offers_discounts_eMKm9c",
     "featured_collection_k9VaHw",
