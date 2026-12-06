@@ -145,12 +145,12 @@
             "link_5": "",
             "desktop_width_percent": 100,
             "scroll_duration": 60,
-            "font_size": 30,
-            "bar_height": 68,
+            "font_size": 27,
+            "bar_height": 60,
             "text_font": "bevan_n4",
             "background_color": "#BB7137",
             "text_color": "#000000",
-            "separator_color": "#B99A68"
+            "separator_color": "#BB7137"
           },
           "blocks": {}
         }
