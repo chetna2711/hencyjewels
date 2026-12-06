@@ -243,7 +243,7 @@
             "heading": "BUY 1 GET 1 FREE",
             "heading_color": "#1a1a1a",
             "heading_align": "center",
-            "description": "<p>Add any 2 eligible products to your cart &amp; get 1 FREE!</p>",
+            "description": "",
             "image_desktop": "shopify://shop_images/bd806078-8bda-44ae-a745-54cb8f78b060.png",
             "link": "shopify://collections/buy-1-get-1-free",
             "button_label": "Explore",
