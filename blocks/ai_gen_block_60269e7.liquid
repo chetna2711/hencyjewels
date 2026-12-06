@@ -99,6 +99,8 @@
   .ai-announcement-{{ ai_gen_id }}__viewport:hover .ai-announcement-{{ ai_gen_id }}__track, .ai-announcement-{{ ai_gen_id }}__viewport:focus-within .ai-announcement-{{ ai_gen_id }}__track { animation-play-state: paused; }
   .ai-announcement-{{ ai_gen_id }}__group { display: flex; align-items: center; flex-shrink: 0; }
   .ai-announcement-{{ ai_gen_id }}__item { display: inline-flex; align-items: center; white-space: nowrap; padding: 0 24px; color: {{ block.settings.text_color }}; font-family: {{ block.settings.text_font.family }}, {{ block.settings.text_font.fallback_families }}; font-size: {{ block.settings.font_size }}px; line-height: 1.3; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 400; }
+  .ai-announcement-{{ ai_gen_id }}__link { color: inherit; text-decoration: none; transition: opacity 0.2s ease; }
+  .ai-announcement-{{ ai_gen_id }}__link:hover, .ai-announcement-{{ ai_gen_id }}__link:focus-visible { text-decoration: underline; text-underline-offset: 3px; opacity: 0.85; }
   .ai-announcement-{{ ai_gen_id }}__separator { color: {{ block.settings.separator_color }}; font-family: serif; font-size: 0.75em; padding-left: 26px; line-height: 1; }
   @keyframes ai-announcement-scroll-{{ ai_gen_id }} { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   @media screen and (max-width: 749px) { .ai-announcement-{{ ai_gen_id }}__item { padding-right: 18px; padding-left: 18px; letter-spacing: 0.075em; } .ai-announcement-{{ ai_gen_id }}__separator { padding-left: 19px; } }
@@ -113,8 +115,10 @@
           <div class="ai-announcement-{{ ai_gen_id }}__group" {% if copy == 2 %}aria-hidden="true"{% endif %}>
             {% for i in (1..5) %}
               {% assign message_key = 'message_' | append: i %}
+              {% assign link_key = 'link_' | append: i %}
               {% assign message = block.settings[message_key] %}
-              {% if message != blank %}<span class="ai-announcement-{{ ai_gen_id }}__item">{{ message | escape }}<span class="ai-announcement-{{ ai_gen_id }}__separator" aria-hidden="true">✦</span></span>{% endif %}
+              {% assign message_link = block.settings[link_key] %}
+              {% if message != blank %}<span class="ai-announcement-{{ ai_gen_id }}__item">{% if message_link != blank and copy == 1 %}<a href="{{ message_link }}" class="ai-announcement-{{ ai_gen_id }}__link">{{ message | escape }}</a>{% elsif message_link != blank %}<a href="{{ message_link }}" class="ai-announcement-{{ ai_gen_id }}__link" tabindex="-1">{{ message | escape }}</a>{% else %}{{ message | escape }}{% endif %}<span class="ai-announcement-{{ ai_gen_id }}__separator" aria-hidden="true">✦</span></span>{% endif %}
             {% endfor %}
           </div>
         {% endfor %}
@@ -129,16 +133,21 @@
   "settings": [
     { "type": "checkbox", "id": "enabled", "label": "Enable bar", "default": true },
     { "type": "header", "content": "Messages" },
-    { "type": "text", "id": "message_1", "label": "Message 1", "default": "New arrivals — discover your signature style" },
+    { "type": "text", "id": "message_1", "label": "Message 1", "default": "🎁 BUY 1 GET 1 FREE | Add 2 Products & Get 1 FREE!" },
+    { "type": "url", "id": "link_1", "label": "Link 1 (optional)" },
     { "type": "text", "id": "message_2", "label": "Message 2", "default": "Elegant jewellery, everyday glamour" },
+    { "type": "url", "id": "link_2", "label": "Link 2 (optional)" },
     { "type": "text", "id": "message_3", "label": "Message 3", "default": "15 days easy exchange available" },
+    { "type": "url", "id": "link_3", "label": "Link 3 (optional)" },
     { "type": "text", "id": "message_4", "label": "Message 4", "default": "Complimentary shipping on selected orders" },
+    { "type": "url", "id": "link_4", "label": "Link 4 (optional)" },
     { "type": "text", "id": "message_5", "label": "Message 5", "default": "Crafted for moments that matter" },
+    { "type": "url", "id": "link_5", "label": "Link 5 (optional)" },
     { "type": "header", "content": "Appearance" },
     { "type": "range", "id": "desktop_width_percent", "label": "Desktop width", "min": 50, "max": 100, "step": 5, "unit": "%", "default": 100 },
     { "type": "range", "id": "scroll_duration", "label": "Loop duration", "min": 20, "max": 100, "step": 5, "unit": "s", "default": 60 },
-    { "type": "range", "id": "font_size", "label": "Font size", "min": 10, "max": 18, "step": 1, "unit": "px", "default": 12 },
-    { "type": "range", "id": "bar_height", "label": "Bar height", "min": 4, "max": 20, "step": 2, "unit": "px", "default": 12 },
+    { "type": "range", "id": "font_size", "label": "Font size", "min": 10, "max": 50, "step": 1, "unit": "px", "default": 12 },
+    { "type": "range", "id": "bar_height", "label": "Bar height", "min": 4, "max": 200, "step": 2, "unit": "px", "default": 12 },
     { "type": "font_picker", "id": "text_font", "label": "Text font", "default": "barlow_condensed_n4" },
     { "type": "color", "id": "background_color", "label": "Background", "default": "#F6F3ED" },
     { "type": "color", "id": "text_color", "label": "Text", "default": "#8A735C" },

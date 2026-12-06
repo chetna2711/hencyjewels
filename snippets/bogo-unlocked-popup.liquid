@@ -1,0 +1,81 @@
+{% comment %}
+  Renders the BOGO Unlocked congratulatory popup modal.
+  Triggered by assets/bogo-popup.js when eligible cart quantity crosses from <2 to >=2.
+{% endcomment %}
+{%- if settings.bogo_enabled and settings.bogo_popup_enabled -%}
+  {%- capture init_bogo_raw -%}{%- render 'bogo-cart-data' -%}{%- endcapture -%}
+  {%- liquid
+    assign init_bogo_parts = init_bogo_raw | strip | split: '::'
+    assign init_eligible_qty = init_bogo_parts[0] | plus: 0
+  -%}
+  <div
+    id="BogoUnlockedPopup"
+    class="bogo-popup"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="BogoUnlockedPopup-Heading"
+    hidden
+    data-enabled="true"
+    data-repeatable="{{ settings.bogo_repeatable | default: false }}"
+    data-initial-qty="{{ init_eligible_qty }}"
+  >
+    <div class="bogo-popup__backdrop" data-bogo-popup-close></div>
+    <div class="bogo-popup__dialog" tabindex="-1">
+      <button
+        type="button"
+        class="bogo-popup__close"
+        data-bogo-popup-close
+        aria-label="{{ 'accessibility.close' | t }}"
+      >
+        {{- 'icon-close.svg' | inline_asset_content -}}
+      </button>
+
+      {%- if settings.bogo_popup_badge != blank -%}
+        <span class="bogo-popup__badge">
+          {{- settings.bogo_popup_badge | escape -}}
+        </span>
+      {%- endif -%}
+
+      <div class="bogo-popup__icon" aria-hidden="true">
+        {{- 'icon-price-tag.svg' | inline_asset_content -}}
+      </div>
+
+      <h2 id="BogoUnlockedPopup-Heading" class="bogo-popup__heading">
+        {{- settings.bogo_popup_heading | default: 'You Are Eligible for Buy 1 Get 1 Free! 🎉' | escape -}}
+      </h2>
+
+      <p class="bogo-popup__message">
+        {{- settings.bogo_popup_message | default: 'Great choice! Your 1 FREE item discount will apply automatically at checkout.' | escape -}}
+      </p>
+
+      <div class="bogo-popup__summary">
+        <div class="bogo-popup__summary-row">
+          <span>BOGO Savings</span>
+          <strong id="BogoUnlockedPopup-Savings" class="bogo-popup__savings"></strong>
+        </div>
+        <div class="bogo-popup__summary-row">
+          <span>Estimated Total at Checkout</span>
+          <strong id="BogoUnlockedPopup-Total"></strong>
+        </div>
+      </div>
+
+      <div class="bogo-popup__actions">
+        <button
+          type="button"
+          id="BogoUnlockedPopup-Checkout"
+          class="button bogo-popup__checkout-btn"
+        >
+          {{- settings.bogo_popup_checkout_label | default: 'Proceed to Checkout' | escape -}}
+        </button>
+        <button
+          type="button"
+          class="button button--secondary bogo-popup__continue-btn"
+          data-bogo-popup-close
+        >
+          {{- settings.bogo_popup_continue_label | default: 'Continue Shopping' | escape -}}
+        </button>
+      </div>
+    </div>
+  </div>
+  <script src="{{ 'bogo-popup.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}

@@ -72,12 +72,26 @@
     >
   {%- endif -%}
 
-  {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
+  {%- liquid
+    assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src'
+    assign bogo_blocks = section.blocks | where: 'type', 'bogo_offer_box'
+    assign has_bogo_offer_block = false
+    if bogo_blocks.size > 0
+      assign has_bogo_offer_block = true
+    endif
+  -%}
+  {%- capture product_custom_label_str -%}{%- render 'custom-label-is-eligible', target_product: product -%}{%- endcapture -%}
+  {%- assign show_product_custom_label = product_custom_label_str | strip -%}
   <product-component view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}">
     <div class="page-width">
       {% render 'breadcrumbs' %}
       <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
         <div class="grid__item product__media-wrapper">
+          {%- if show_product_custom_label == 'true' -%}
+            <span class="badge badge--custom-label product__media-custom-label">
+              {{- settings.custom_label_text | escape -}}
+            </span>
+          {%- endif -%}
           {% render 'product-media-gallery', variant_images: variant_images %}
         </div>
         <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == "small" %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
@@ -124,13 +138,18 @@
                     </a>
                   </div>
                 {%- when 'price' -%}
-                  <div id="price-{{ section.id }}" role="status" {{ block.shopify_attributes }}>
+                  <div id="price-{{ section.id }}" class="product__price-row" role="status" {{ block.shopify_attributes }}>
                     {%- render 'price',
                       product: product,
                       use_variant: true,
                       show_badges: true,
                       price_class: 'price--large'
                     -%}
+                    {%- if show_product_custom_label == 'true' -%}
+                      <span class="badge badge--custom-label product__info-custom-label">
+                        {{- settings.custom_label_text | escape -}}
+                      </span>
+                    {%- endif -%}
                   </div>
                   {%- if product.quantity_price_breaks_configured? -%}
                     <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
@@ -158,6 +177,9 @@
                       {{ form | payment_terms }}
                     {%- endform -%}
                   </div>
+                  {%- unless has_bogo_offer_block -%}
+                    {% render 'bogo-product-offer', product: product %}
+                  {%- endunless -%}
                 {%- when 'inventory' -%}
                   <p
                     class="product__inventory{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}{% if product.selected_or_first_available_variant.inventory_management != 'shopify' %} visibility-hidden{% endif %}"
@@ -751,6 +773,8 @@
                   </product-recommendations>
                 {%- when 'icon-with-text' -%}
                   {% render 'icon-with-text', block: block %}
+                {%- when 'bogo_offer_box' -%}
+                  {% render 'bogo-product-offer', product: product, block: block %}
                 {%- when 'trust_pills' -%}
                   <div class="product-trust-pills" {{ block.shopify_attributes }}>
                     {%- for i in (1..4) -%}
@@ -2430,6 +2454,77 @@
           "default": "t:sections.main-product.blocks.icon_with_text.settings.heading_3.default",
           "label": "t:sections.main-product.blocks.icon_with_text.settings.heading_3.label",
           "info": "t:sections.main-product.blocks.icon_with_text.settings.heading.info"
+        }
+      ]
+    },
+    {
+      "type": "bogo_offer_box",
+      "name": "BOGO Offer Box",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Automatically displays only on products belonging to the BOGO collections or manual products selected in Theme Settings > Buy 1 Get 1 Free (BOGO)."
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "🎁 BUY 1 GET 1 FREE"
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Tag pill (optional)",
+          "default": "ELIGIBLE PIECE"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Offer description",
+          "default": "Add any 2 eligible products to your cart and get 1 product FREE!"
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "Checkout note",
+          "default": "Discount applies automatically at checkout."
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Collection link label",
+          "default": "Explore all BOGO pieces →"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Collection link URL",
+          "info": "Leave blank to use Theme Settings BOGO link."
+        },
+        {
+          "type": "color",
+          "id": "bg_color",
+          "label": "Background color",
+          "default": "#faf8f3"
+        },
+        {
+          "type": "color",
+          "id": "border_color",
+          "label": "Gold border color",
+          "default": "#c5a059"
+        },
+        {
+          "type": "color",
+          "id": "accent_color",
+          "label": "Accent color",
+          "default": "#bb7137"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text color",
+          "default": "#1f0e08"
         }
       ]
     },

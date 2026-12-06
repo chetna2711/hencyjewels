@@ -198,6 +198,8 @@
         --blog-card-shadow-blur-radius: {{ settings.blog_card_shadow_blur | divided_by: 10.0 }}rem;
 
         --badge-corner-radius: {{ settings.badge_corner_radius | divided_by: 10.0 }}rem;
+        --custom-label-bg: {{ settings.custom_label_bg_color | default: '#BB7137' }};
+        --custom-label-text: {{ settings.custom_label_text_color | default: '#FFFFFF' }};
 
         --popup-border-width: {{ settings.popup_border_thickness }}px;
         --popup-border-opacity: {{ settings.popup_border_opacity | divided_by: 100.0 }};
@@ -379,6 +381,7 @@
     {% sections 'footer-group' %}
 
     {% render 'sticky-whatsapp' %}
+    {% render 'bogo-unlocked-popup' %}
 
     <ul hidden>
       <li id="a11y-refresh-page-message">{{ 'accessibility.refresh_page' | t }}</li>

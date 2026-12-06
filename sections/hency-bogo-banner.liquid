@@ -1,0 +1,434 @@
+{%- liquid
+  assign cta_link = section.settings.button_link | default: settings.bogo_collection_url
+  if cta_link == blank and settings.bogo_collections != blank
+    assign cta_link = settings.bogo_collections.first.url
+  endif
+  if cta_link == blank
+    assign cta_link = '/collections/buy-1-get-1-free'
+  endif
+-%}
+
+{%- style -%}
+  #HencyBogoBanner-{{ section.id }} {
+    background-color: {{ section.settings.section_bg_color | default: '#fafaf7' }};
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    #HencyBogoBanner-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  #HencyBogoBanner-{{ section.id }} .bogo-banner__card {
+    position: relative;
+    background-color: {{ section.settings.card_bg_color | default: '#f5ece3' }};
+    border: 1px solid {{ section.settings.gold_border_color | default: '#c5a059' }};
+    border-radius: 12px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr;
+    box-shadow: 0 10px 30px rgba(31, 14, 8, 0.05);
+  }
+
+  #HencyBogoBanner-{{ section.id }} .bogo-banner__card--has-image {
+    grid-template-columns: 1fr;
+  }
+
+  @media screen and (min-width: 990px) {
+    #HencyBogoBanner-{{ section.id }} .bogo-banner__card--has-image {
+      grid-template-columns: 1.25fr 0.75fr;
+      align-items: stretch;
+    }
+  }
+
+  #HencyBogoBanner-{{ section.id }} .bogo-banner__content {
+    padding: 2.8rem 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    #HencyBogoBanner-{{ section.id }} .bogo-banner__content {
+      padding: 4rem 4.2rem;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    #HencyBogoBanner-{{ section.id }} .bogo-banner__card--has-image .bogo-banner__content {
+      text-align: left;
+      align-items: flex-start;
+    }
+  }
+
+  #HencyBogoBanner-{{ section.id }} .bogo-banner__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.22rem;
+    text-transform: uppercase;
+    color: {{ section.settings.accent_color | default: '#bb7137' }};
+    border: 1px solid rgba(187, 113, 55, 0.35);
+    background: rgba(255, 255, 255, 0.72);
+    padding: 0.5rem 1.4rem;
+    border-radius: 999px;
+  }
+
+  #HencyBogoBanner-{{ section.id }} .bogo-banner__heading {
+    margin: 0.4rem 0 0;
+    font-family: var(--font-heading-family);
+    font-weight: var(--font-heading-weight, 600);
+    font-size: clamp(2.6rem, 4vw, 4.2rem);
+    line-height: 1.1;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: {{ section.settings.text_color | default: '#1f0e08' }};
+  }
+
+  #HencyBogoBanner-{{ section.id }} .bogo-banner__subheading {
+    margin: 0;
+    font-size: clamp(1.55rem, 1.8vw, 1.9rem);
+    font-weight: 500;
+    line-height: 1.45;
+    color: {{ section.settings.text_color | default: '#1f0e08' }};
+    max-width: 58rem;
+  }
+
+  #HencyBogoBanner-{{ section.id }} .bogo-banner__tagline {
+    margin: 0;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: rgba(31, 14, 8, 0.72);
+    letter-spacing: 0.03em;
+  }
+
+  #HencyBogoBanner-{{ section.id }} .bogo-banner__steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    width: 100%;
+    max-width: 68rem;
+    margin-top: 0.8rem;
+  }
+
+  @media screen and (max-width: 749px) {
+    #HencyBogoBanner-{{ section.id }} .bogo-banner__steps {
+      grid-template-columns: 1fr;
+      gap: 0.8rem;
+      text-align: left;
+    }
+  }
+
+  #HencyBogoBanner-{{ section.id }} .bogo-banner__step {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(197, 160, 89, 0.35);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    box-sizing: border-box;
+  }
+
+  #HencyBogoBanner-{{ section.id }} .bogo-banner__step-num {
+    flex-shrink: 0;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background-color: {{ section.settings.accent_color | default: '#bb7137' }};
+    color: #ffffff;
+    font-size: 1.2rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #HencyBogoBanner-{{ section.id }} .bogo-banner__step-text {
+    font-size: 1.3rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: {{ section.settings.text_color | default: '#1f0e08' }};
+  }
+
+  #HencyBogoBanner-{{ section.id }} .bogo-banner__actions {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #HencyBogoBanner-{{ section.id }} .bogo-banner__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    padding: 1.3rem 3.2rem;
+    background-color: {{ section.settings.accent_color | default: '#bb7137' }};
+    color: #ffffff;
+    border: 1px solid {{ section.settings.accent_color | default: '#bb7137' }};
+    border-radius: 4px;
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.12rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  #HencyBogoBanner-{{ section.id }} .bogo-banner__cta:hover {
+    background-color: {{ section.settings.text_color | default: '#1f0e08' }};
+    border-color: {{ section.settings.text_color | default: '#1f0e08' }};
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(31, 14, 8, 0.16);
+  }
+
+  #HencyBogoBanner-{{ section.id }} .bogo-banner__media {
+    position: relative;
+    min-height: 24rem;
+    overflow: hidden;
+  }
+
+  #HencyBogoBanner-{{ section.id }} .bogo-banner__media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media screen and (max-width: 749px) {
+    #HencyBogoBanner-{{ section.id }} .bogo-banner__cta {
+      width: 100%;
+    }
+  }
+{%- endstyle -%}
+
+{%- if section.settings.enabled -%}
+  <section id="HencyBogoBanner-{{ section.id }}" class="hency-bogo-banner">
+    <div class="page-width">
+      <div class="bogo-banner__card{% if section.settings.image != blank %} bogo-banner__card--has-image{% endif %}">
+        <div class="bogo-banner__content">
+          {%- if section.settings.eyebrow != blank -%}
+            <span class="bogo-banner__eyebrow">{{ section.settings.eyebrow | escape }}</span>
+          {%- endif -%}
+
+          {%- if section.settings.heading != blank -%}
+            <h2 class="bogo-banner__heading">{{ section.settings.heading | escape }}</h2>
+          {%- endif -%}
+
+          {%- if section.settings.subheading != blank -%}
+            <p class="bogo-banner__subheading">{{ section.settings.subheading | escape }}</p>
+          {%- endif -%}
+
+          {%- if section.settings.tagline != blank -%}
+            <p class="bogo-banner__tagline">{{ section.settings.tagline | escape }}</p>
+          {%- endif -%}
+
+          {%- if section.settings.show_steps -%}
+            <div class="bogo-banner__steps" role="list" aria-label="How Buy 1 Get 1 Free works">
+              {%- if section.settings.step_1_text != blank -%}
+                <div class="bogo-banner__step" role="listitem">
+                  <span class="bogo-banner__step-num" aria-hidden="true">1</span>
+                  <span class="bogo-banner__step-text">{{ section.settings.step_1_text | escape }}</span>
+                </div>
+              {%- endif -%}
+              {%- if section.settings.step_2_text != blank -%}
+                <div class="bogo-banner__step" role="listitem">
+                  <span class="bogo-banner__step-num" aria-hidden="true">2</span>
+                  <span class="bogo-banner__step-text">{{ section.settings.step_2_text | escape }}</span>
+                </div>
+              {%- endif -%}
+              {%- if section.settings.step_3_text != blank -%}
+                <div class="bogo-banner__step" role="listitem">
+                  <span class="bogo-banner__step-num" aria-hidden="true">3</span>
+                  <span class="bogo-banner__step-text">{{ section.settings.step_3_text | escape }}</span>
+                </div>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.button_label != blank -%}
+            <div class="bogo-banner__actions">
+              <a href="{{ cta_link }}" class="bogo-banner__cta">
+                <span>{{ section.settings.button_label | escape }}</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          {%- endif -%}
+        </div>
+
+        {%- if section.settings.image != blank -%}
+          <div class="bogo-banner__media">
+            {{
+              section.settings.image
+              | image_url: width: 1200
+              | image_tag:
+                loading: 'lazy',
+                widths: '400, 750, 1000, 1200',
+                alt: section.settings.image.alt | default: section.settings.heading
+            }}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "BOGO Offer Banner",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Show BOGO offer banner",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow label",
+      "default": "LIMITED-TIME OFFER"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "BUY 1 GET 1 FREE"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Add Any 2 Eligible Products to Your Cart & Get 1 FREE!"
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "Double the Style, Double the Happiness."
+    },
+    {
+      "type": "header",
+      "content": "How It Works Steps"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_steps",
+      "label": "Show 3-step guide",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "step_1_text",
+      "label": "Step 1",
+      "default": "Pick Any 2 Eligible Pieces"
+    },
+    {
+      "type": "text",
+      "id": "step_2_text",
+      "label": "Step 2",
+      "default": "Add Both to Your Cart"
+    },
+    {
+      "type": "text",
+      "id": "step_3_text",
+      "label": "Step 3",
+      "default": "1 Piece FREE at Checkout"
+    },
+    {
+      "type": "header",
+      "content": "Button & Media"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "info": "Leave blank to link automatically to your Theme Settings BOGO collection."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Side image (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Colors & Spacing"
+    },
+    {
+      "type": "color",
+      "id": "section_bg_color",
+      "label": "Section background",
+      "default": "#fafaf7"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Banner background",
+      "default": "#f5ece3"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#1f0e08"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color",
+      "default": "#bb7137"
+    },
+    {
+      "type": "color",
+      "id": "gold_border_color",
+      "label": "Border color",
+      "default": "#c5a059"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 28
+    }
+  ],
+  "presets": [
+    {
+      "name": "BOGO Offer Banner"
+    }
+  ]
+}
+{% endschema %}

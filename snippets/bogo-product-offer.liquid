@@ -1,0 +1,79 @@
+{% comment %}
+  Renders the Product Page BOGO offer information box when the product is eligible.
+
+  Accepts:
+  - product: {Object} Product Liquid object
+  - block: {Object} Section block object with Customizer settings (optional)
+{% endcomment %}
+{%- capture is_bogo_str -%}{%- render 'bogo-is-eligible', target_product: product -%}{%- endcapture -%}
+{%- assign is_bogo_eligible = is_bogo_str | strip -%}
+
+{%- if is_bogo_eligible == 'true' -%}
+  {%- liquid
+    if block != blank
+      assign box_heading = block.settings.heading
+      assign box_badge = block.settings.badge_text
+      assign box_desc = block.settings.description
+      assign box_note = block.settings.note
+      assign box_link_label = block.settings.link_label
+      assign box_link_url = block.settings.link_url
+      assign box_bg = block.settings.bg_color
+      assign box_border = block.settings.border_color
+      assign box_accent = block.settings.accent_color
+      assign box_text = block.settings.text_color
+    else
+      assign box_heading = '🎁 BUY 1 GET 1 FREE'
+      assign box_badge = 'ELIGIBLE PIECE'
+      assign box_desc = 'Add any 2 eligible products to your cart and get 1 product FREE!'
+      assign box_note = 'Discount applies automatically at checkout.'
+      assign box_link_label = 'Explore all BOGO pieces →'
+      assign box_link_url = blank
+      assign box_bg = '#faf8f3'
+      assign box_border = '#c5a059'
+      assign box_accent = '#bb7137'
+      assign box_text = '#1f0e08'
+    endif
+
+    assign offer_link = box_link_url | default: settings.bogo_collection_url
+    if offer_link == blank and settings.bogo_collections != blank
+      assign offer_link = settings.bogo_collections.first.url
+    endif
+    if offer_link == blank
+      assign offer_link = '/collections/buy-1-get-1-free'
+    endif
+  -%}
+  <div
+    class="product-bogo-offer"
+    style="
+      --bogo-box-bg: {{ box_bg | default: '#faf8f3' }};
+      --bogo-box-border: {{ box_border | default: '#c5a059' }};
+      --bogo-box-accent: {{ box_accent | default: '#bb7137' }};
+      --bogo-box-text: {{ box_text | default: '#1f0e08' }};
+    "
+    {% if block != blank %}{{ block.shopify_attributes }}{% endif %}
+  >
+    <div class="product-bogo-offer__header">
+      {%- if box_heading != blank -%}
+        <span class="product-bogo-offer__title">{{ box_heading | escape }}</span>
+      {%- endif -%}
+      {%- if box_badge != blank -%}
+        <span class="product-bogo-offer__badge">{{ box_badge | escape }}</span>
+      {%- endif -%}
+    </div>
+
+    {%- if box_desc != blank -%}
+      <p class="product-bogo-offer__desc">{{ box_desc | escape }}</p>
+    {%- endif -%}
+
+    <div class="product-bogo-offer__footer">
+      {%- if box_note != blank -%}
+        <span class="product-bogo-offer__note">{{ box_note | escape }}</span>
+      {%- endif -%}
+      {%- if box_link_label != blank -%}
+        <a href="{{ offer_link }}" class="product-bogo-offer__link">
+          {{- box_link_label | escape -}}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}

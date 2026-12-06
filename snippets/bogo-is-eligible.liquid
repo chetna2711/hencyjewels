@@ -1,0 +1,35 @@
+{% comment %}
+  Outputs 'true' if target_product is eligible for the global BOGO offer,
+  otherwise outputs 'false'.
+
+  Accepts:
+  - target_product: {Object} Product Liquid object
+{% endcomment %}
+{%- liquid
+  assign eligible = false
+  if target_product != blank and settings.bogo_enabled
+    if settings.bogo_products != blank
+      for selected_product in settings.bogo_products
+        if selected_product.id == target_product.id
+          assign eligible = true
+          break
+        endif
+      endfor
+    endif
+
+    if eligible == false and settings.bogo_collections != blank
+      for selected_collection in settings.bogo_collections
+        for prod_collection in target_product.collections
+          if prod_collection.id == selected_collection.id
+            assign eligible = true
+            break
+          endif
+        endfor
+        if eligible
+          break
+        endif
+      endfor
+    endif
+  endif
+  echo eligible
+-%}

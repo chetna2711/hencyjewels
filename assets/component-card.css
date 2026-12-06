@@ -265,9 +265,15 @@
 }
 
 .card__badge {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
   align-self: flex-end;
   grid-row-start: 3;
   justify-self: flex-start;
+  z-index: 2;
+  pointer-events: none;
 }
 
 .card__badge.top {
@@ -277,6 +283,11 @@
 
 .card__badge.right {
   justify-self: flex-end;
+  justify-content: flex-end;
+}
+
+.product-card-wrapper .card__badge.top:not(.right) {
+  max-width: calc(100% - 4.2rem);
 }
 
 .card:not(.card--horizontal)>.card__content>.card__badge {
@@ -569,6 +580,15 @@
   background-color: #1a1a1a !important;
   border-color: #1a1a1a !important;
   color: #ffffff !important;
+}
+
+.card__badge .badge--custom-label,
+.product-card-wrapper .card .badge--custom-label {
+  background-color: var(--custom-label-bg, #bb7137) !important;
+  border-color: var(--custom-label-bg, #bb7137) !important;
+  color: var(--custom-label-text, #ffffff) !important;
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 
 .product-card-wrapper .product-card-wishlist {

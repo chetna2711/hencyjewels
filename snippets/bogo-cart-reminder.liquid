@@ -1,0 +1,111 @@
+{% comment %}
+  Renders the dynamic BOGO milestone progress bar in Cart Drawer (top) and Cart Page,
+  and exposes live data-bogo-* attributes for the BOGO Unlocked Popup script.
+
+  Accepts:
+  - context: {String} 'drawer' or 'page' (optional)
+{% endcomment %}
+{%- if cart != empty and settings.bogo_enabled -%}
+  {%- capture bogo_data_raw -%}{%- render 'bogo-cart-data' -%}{%- endcapture -%}
+  {%- liquid
+    assign bogo_parts = bogo_data_raw | strip | split: '::'
+    assign eligible_qty = bogo_parts[0] | plus: 0
+    assign is_unlocked_str = bogo_parts[1]
+    assign bogo_discount = bogo_parts[2] | plus: 0
+    assign bogo_estimated_total = bogo_parts[3] | plus: 0
+
+    assign is_unlocked = false
+    if is_unlocked_str == 'true'
+      assign is_unlocked = true
+    endif
+
+    assign bogo_url = settings.bogo_collection_url
+    assign bogo_collection_title = 'Buy 1 Get 1 Free'
+    if settings.bogo_collections != blank
+      assign first_bogo_collection = settings.bogo_collections.first
+      if bogo_url == blank
+        assign bogo_url = first_bogo_collection.url
+      endif
+      if first_bogo_collection.title != blank
+        assign bogo_collection_title = first_bogo_collection.title
+      endif
+    endif
+    if bogo_url == blank
+      assign bogo_url = '/collections/buy-1-get-1-free'
+    endif
+
+    assign progress_percent = 45
+    if is_unlocked
+      assign progress_percent = 100
+    endif
+  -%}
+
+  {%- if eligible_qty > 0 and settings.bogo_cart_reminder_enabled -%}
+    <div
+      class="bogo-progress{% if context == 'drawer' %} bogo-progress--drawer{% else %} bogo-progress--page{% endif %}{% if is_unlocked %} bogo-progress--unlocked{% endif %}"
+      role="status"
+      aria-live="polite"
+      data-bogo-state
+      data-bogo-eligible-qty="{{ eligible_qty }}"
+      data-bogo-unlocked="{{ is_unlocked }}"
+      data-bogo-discount="{{ bogo_discount | money_with_currency | escape }}"
+      data-bogo-total="{{ bogo_estimated_total | money_with_currency | escape }}"
+      style="
+        --bogo-cart-bg: {{ settings.bogo_cart_bg_color | default: '#faf8f3' }};
+        --bogo-cart-accent: {{ settings.bogo_cart_accent_color | default: '#bb7137' }};
+        --bogo-cart-text: {{ settings.bogo_cart_text_color | default: '#1f0e08' }};
+      "
+    >
+      <p class="bogo-progress__heading">
+        {%- if is_unlocked -%}
+          {{- settings.bogo_cart_unlocked_heading | default: 'Congratulations! 🎉' | escape }}
+          {{ settings.bogo_cart_unlocked_text | default: 'Your Buy 1 Get 1 Free offer is available at checkout!' | escape -}}
+          {%- if bogo_discount > 0 -%}
+            <span class="bogo-progress__saved"> (You save {{ bogo_discount | money_with_currency }})</span>
+          {%- endif -%}
+        {%- else -%}
+          You added 1 piece —
+          <a href="{{ bogo_url }}" class="bogo-progress__collection-link">
+            {{- settings.bogo_cart_progress_text | default: 'Add 1 more piece from Buy 1 Get 1 Free to get 1 FREE!' | escape -}}
+          </a>
+        {%- endif -%}
+      </p>
+
+      <div class="bogo-progress__meter" aria-hidden="true">
+        <div class="bogo-progress__track">
+          <span
+            class="bogo-progress__fill"
+            style="width: {{ progress_percent }}%;"
+          ></span>
+        </div>
+
+        <div class="bogo-progress__milestone">
+          <span class="bogo-progress__milestone-count">2 Items</span>
+          <span class="bogo-progress__milestone-icon">
+            {{- 'icon-price-tag.svg' | inline_asset_content -}}
+          </span>
+          <span class="bogo-progress__milestone-label">BUY 1 GET 1<br>FREE</span>
+        </div>
+      </div>
+
+      {%- unless is_unlocked -%}
+        {%- if settings.bogo_cart_cta_label != blank -%}
+          <div class="bogo-progress__cta-wrap">
+            <a href="{{ bogo_url }}" class="bogo-progress__cta">
+              {{- settings.bogo_cart_cta_label | escape }} ({{ bogo_collection_title | escape }}) →
+            </a>
+          </div>
+        {%- endif -%}
+      {%- endunless -%}
+    </div>
+  {%- elsif eligible_qty > 0 -%}
+    <span
+      hidden
+      data-bogo-state
+      data-bogo-eligible-qty="{{ eligible_qty }}"
+      data-bogo-unlocked="{{ is_unlocked }}"
+      data-bogo-discount="{{ bogo_discount | money_with_currency | escape }}"
+      data-bogo-total="{{ bogo_estimated_total | money_with_currency | escape }}"
+    ></span>
+  {%- endif -%}
+{%- endif -%}

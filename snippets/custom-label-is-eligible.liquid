@@ -1,0 +1,40 @@
+{% comment %}
+  Outputs 'true' if target_product matches the Theme Settings > Custom Product Label
+  collections or manual products, otherwise outputs 'false'.
+
+  Accepts:
+  - target_product: {Object} Product Liquid object
+  - current_collection: {Object} Current collection object when on a collection template (optional)
+{% endcomment %}
+{%- liquid
+  assign show_custom_label = false
+  if target_product != blank and settings.custom_label_enabled and settings.custom_label_text != blank
+    if settings.custom_label_products != blank
+      for selected_product in settings.custom_label_products
+        if selected_product.id == target_product.id
+          assign show_custom_label = true
+          break
+        endif
+      endfor
+    endif
+
+    if show_custom_label == false and settings.custom_label_collections != blank
+      for selected_collection in settings.custom_label_collections
+        if current_collection != blank and current_collection.id == selected_collection.id
+          assign show_custom_label = true
+          break
+        endif
+        for prod_collection in target_product.collections
+          if prod_collection.id == selected_collection.id
+            assign show_custom_label = true
+            break
+          endif
+        endfor
+        if show_custom_label
+          break
+        endif
+      endfor
+    endif
+  endif
+  echo show_custom_label
+-%}

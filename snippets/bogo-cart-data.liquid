@@ -1,0 +1,73 @@
+{% comment %}
+  Computes BOGO eligibility quantity, discount savings, estimated cart total,
+  and free line-item indices for the current cart (display-only; does not alter Shopify cart or checkout).
+
+  Output format (delimited by '::'):
+  eligible_qty::is_unlocked::bogo_discount::estimated_total::free_indices_csv
+{% endcomment %}
+{%- liquid
+  assign eligible_qty = 0
+  assign bogo_discount = 0
+  assign free_indices_csv = ''
+
+  if cart != empty and settings.bogo_enabled
+    assign unit_entries = ''
+    for item in cart.items
+      capture is_item_bogo_str
+        render 'bogo-is-eligible', target_product: item.product
+      endcapture
+      assign is_item_bogo = is_item_bogo_str | strip
+      if is_item_bogo == 'true'
+        assign eligible_qty = eligible_qty | plus: item.quantity
+        assign padded_price = item.final_price | prepend: '000000000000' | slice: -12, 12
+        assign unit_entry = padded_price | append: '|' | append: forloop.index
+        for q in (1..item.quantity)
+          if unit_entries != blank
+            assign unit_entries = unit_entries | append: ','
+          endif
+          assign unit_entries = unit_entries | append: unit_entry
+        endfor
+      endif
+    endfor
+
+    assign free_units = 0
+    if settings.bogo_repeatable
+      assign free_units = eligible_qty | divided_by: 2
+    elsif eligible_qty >= 2
+      assign free_units = 1
+    endif
+
+    if free_units > 0 and unit_entries != blank
+      assign sorted_units = unit_entries | split: ',' | sort
+      for unit in sorted_units limit: free_units
+        assign unit_parts = unit | split: '|'
+        assign unit_price = unit_parts[0] | plus: 0
+        assign unit_line_idx = unit_parts[1]
+        assign bogo_discount = bogo_discount | plus: unit_price
+        if free_indices_csv != blank
+          assign free_indices_csv = free_indices_csv | append: ','
+        endif
+        assign free_indices_csv = free_indices_csv | append: unit_line_idx
+      endfor
+    endif
+  endif
+
+  assign is_unlocked = false
+  if eligible_qty > 0
+    if settings.bogo_repeatable
+      assign remainder = eligible_qty | modulo: 2
+      if remainder == 0
+        assign is_unlocked = true
+      endif
+    elsif eligible_qty >= 2
+      assign is_unlocked = true
+    endif
+  endif
+
+  assign estimated_total = cart.total_price | minus: bogo_discount
+  if estimated_total < 0
+    assign estimated_total = 0
+  endif
+
+  echo eligible_qty | append: '::' | append: is_unlocked | append: '::' | append: bogo_discount | append: '::' | append: estimated_total | append: '::' | append: free_indices_csv
+-%}

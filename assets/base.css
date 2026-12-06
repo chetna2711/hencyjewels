@@ -3885,3 +3885,370 @@ body.menu-drawer-open {
 .shopify-policy__body .rte a:hover {
   color: var(--hency-gold-dark, #9f7d37);
 }
+
+/* BOGO Milestone Progress Bar (Cart Drawer & Cart Page) */
+.bogo-progress {
+  background-color: var(--bogo-cart-bg, #faf8f3);
+  border-top: 1px solid rgba(197, 160, 89, 0.35);
+  border-bottom: 1px solid rgba(197, 160, 89, 0.35);
+  padding: 1.2rem 1.4rem 1.3rem;
+  color: var(--bogo-cart-text, #1f0e08);
+  text-align: center;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.bogo-progress--drawer {
+  margin: 0 -1.5rem 0.8rem;
+}
+
+.bogo-progress--page {
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  border-radius: 8px;
+  margin: 0 0 2rem;
+}
+
+.bogo-progress--unlocked {
+  background-color: #f4faf5;
+  border-color: rgba(46, 111, 64, 0.35);
+}
+
+.bogo-progress__heading {
+  margin: 0 0 1.1rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--bogo-cart-text, #1f0e08);
+}
+
+.bogo-progress__collection-link {
+  color: var(--bogo-cart-accent, #bb7137);
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
+.bogo-progress__collection-link:hover {
+  color: var(--bogo-cart-text, #1f0e08);
+}
+
+.bogo-progress--unlocked .bogo-progress__heading {
+  color: #20542f;
+}
+
+.bogo-progress__meter {
+  position: relative;
+  width: 100%;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 2.7rem 0 3.4rem;
+}
+
+.bogo-progress__track {
+  position: relative;
+  width: 100%;
+  height: 0.65rem;
+  background-color: #e4ddd3;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bogo-progress__fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #1f0e08, var(--bogo-cart-accent, #bb7137));
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.bogo-progress--unlocked .bogo-progress__fill {
+  background: linear-gradient(90deg, #2e6f40, #3d8e54);
+}
+
+.bogo-progress__milestone {
+  position: absolute;
+  top: 0;
+  right: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.bogo-progress__milestone-count {
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--bogo-cart-text, #1f0e08);
+  white-space: nowrap;
+}
+
+.bogo-progress__milestone-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 1.5px solid #9f968b;
+  color: #6b635a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(31, 14, 8, 0.08);
+}
+
+.bogo-progress__milestone-icon svg {
+  width: 1.45rem;
+  height: 1.45rem;
+  fill: currentColor;
+  stroke: none;
+}
+
+.bogo-progress--unlocked .bogo-progress__milestone-icon {
+  background-color: #2e6f40;
+  border-color: #2e6f40;
+  color: #ffffff;
+}
+
+.bogo-progress__milestone-label {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  color: var(--bogo-cart-text, #1f0e08);
+  text-transform: uppercase;
+}
+
+.bogo-progress__cta-wrap {
+  margin-top: 0.4rem;
+}
+
+.bogo-progress__cta {
+  display: inline-block;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--bogo-cart-accent, #bb7137);
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
+.bogo-progress__cta:hover {
+  color: var(--bogo-cart-text, #1f0e08);
+}
+
+/* BOGO Subtotal Discount Preview */
+.bogo-cart-summary {
+  border-bottom: 1px solid rgba(31, 14, 8, 0.08);
+  padding-bottom: 0.8rem;
+  margin-bottom: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.bogo-cart-summary__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.35rem;
+  color: rgba(31, 14, 8, 0.8);
+}
+
+.bogo-cart-summary__row--discount {
+  color: #20542f;
+  font-weight: 600;
+}
+
+.bogo-cart-summary__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.bogo-cart-summary__old-total {
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: rgba(31, 14, 8, 0.48);
+}
+
+/* BOGO Unlocked Modal Popup */
+body.bogo-popup-open {
+  overflow: hidden;
+}
+
+.bogo-popup[hidden] {
+  display: none;
+}
+
+.bogo-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.6rem;
+}
+
+.bogo-popup__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 12, 8, 0.62);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.bogo-popup.is-open .bogo-popup__backdrop {
+  opacity: 1;
+}
+
+.bogo-popup__dialog {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 44rem;
+  background: #faf8f3;
+  border: 1px solid #c5a059;
+  border-radius: 14px;
+  padding: 2.8rem 2.4rem 2.4rem;
+  text-align: center;
+  color: #1f0e08;
+  box-shadow: 0 24px 60px rgba(18, 12, 8, 0.25);
+  transform: translateY(12px) scale(0.98);
+  opacity: 0;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.bogo-popup.is-open .bogo-popup__dialog {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.bogo-popup__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 3.6rem;
+  height: 3.6rem;
+  border: 0;
+  background: transparent;
+  color: #1f0e08;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.bogo-popup__close:hover {
+  background: rgba(31, 14, 8, 0.06);
+}
+
+.bogo-popup__close svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.bogo-popup__badge {
+  display: inline-block;
+  padding: 0.4rem 1.2rem;
+  border-radius: 999px;
+  background: #f5ece3;
+  border: 1px solid rgba(187, 113, 55, 0.4);
+  color: #bb7137;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.14rem;
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+}
+
+.bogo-popup__icon {
+  width: 4.8rem;
+  height: 4.8rem;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: #2e6f40;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(46, 111, 64, 0.25);
+}
+
+.bogo-popup__icon svg {
+  width: 2.2rem;
+  height: 2.2rem;
+  fill: currentColor;
+}
+
+.bogo-popup__heading {
+  margin: 0 0 0.8rem;
+  font-family: var(--font-heading-family);
+  font-size: clamp(2rem, 2.5vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: #1f0e08;
+}
+
+.bogo-popup__message {
+  margin: 0 0 1.6rem;
+  font-size: 1.4rem;
+  line-height: 1.55;
+  color: rgba(31, 14, 8, 0.78);
+}
+
+.bogo-popup__summary {
+  background: #ffffff;
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  border-radius: 8px;
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.bogo-popup__summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.35rem;
+}
+
+.bogo-popup__summary-row[hidden] {
+  display: none;
+}
+
+.bogo-popup__savings {
+  color: #20542f;
+}
+
+.bogo-popup__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.bogo-popup__checkout-btn {
+  width: 100%;
+  min-height: 4.6rem;
+  background-color: #bb7137;
+  border-color: #bb7137;
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: 0.1rem;
+  text-transform: uppercase;
+}
+
+.bogo-popup__checkout-btn:hover {
+  background-color: #1f0e08;
+  border-color: #1f0e08;
+}
+
+.bogo-popup__continue-btn {
+  width: 100%;
+  min-height: 4.2rem;
+}
+

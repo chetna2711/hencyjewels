@@ -58,10 +58,18 @@
                   {%- endif -%}
                 </div>
 
-                <div class="totals">
-                  <h2 class="totals__total">{{ 'sections.cart.estimated_total' | t }}</h2>
-                  <p class="totals__total-value">{{ cart.total_price | money_with_currency }}</p>
-                </div>
+                {%- liquid
+                  capture footer_bogo_data_raw
+                    render 'bogo-cart-data'
+                  endcapture
+                  assign footer_bogo_parts = footer_bogo_data_raw | strip | split: '::'
+                  assign footer_bogo_discount = footer_bogo_parts[2] | plus: 0
+                  assign footer_bogo_total = footer_bogo_parts[3] | plus: 0
+                -%}
+                {% render 'bogo-cart-totals-summary',
+                  bogo_discount: footer_bogo_discount,
+                  bogo_estimated_total: footer_bogo_total
+                %}
 
                 <small class="tax-note caption-large rte">
                   {%- if cart.duties_included and cart.taxes_included -%}

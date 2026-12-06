@@ -1,0 +1,38 @@
+{% comment %}
+  Renders product card badges (custom theme-setting label, sold-out, and sale discount).
+
+  Accepts:
+  - card_product: {Object} Product Liquid object
+  - section_id: {String} Section ID for unique badge element IDs
+  - badge_id_prefix: {String} Prefix for sold-out/sale badge ID ('Badge' or 'NoMediaStandardBadge')
+  - custom_label_id_prefix: {String} Prefix for custom label ID ('CustomLabel' or 'NoMediaCustomLabel')
+  - current_collection: {Object} Current collection object when on a collection template (optional)
+{% endcomment %}
+{%- capture show_custom_label_str -%}{%- render 'custom-label-is-eligible', target_product: card_product, current_collection: current_collection -%}{%- endcapture -%}
+{%- assign show_custom_label = show_custom_label_str | strip -%}
+<div class="card__badge {{ settings.badge_position }}">
+  {%- if show_custom_label == 'true' -%}
+    <span
+      id="{{ custom_label_id_prefix | default: 'CustomLabel' }}-{{ section_id }}-{{ card_product.id }}"
+      class="badge badge--custom-label"
+    >
+      {{- settings.custom_label_text | escape -}}
+    </span>
+  {%- endif -%}
+  {%- if card_product.available == false -%}
+    <span
+      id="{{ badge_id_prefix | default: 'Badge' }}-{{ section_id }}-{{ card_product.id }}"
+      class="badge badge--bottom-left badge--sold-out color-{{ settings.sold_out_badge_color_scheme }}"
+    >
+      {{- 'products.product.sold_out' | t -}}
+    </span>
+  {%- elsif card_product.compare_at_price > card_product.price and card_product.available -%}
+    {%- assign badge_discount = card_product.compare_at_price | minus: card_product.price | times: 100.0 | divided_by: card_product.compare_at_price | round -%}
+    <span
+      id="{{ badge_id_prefix | default: 'Badge' }}-{{ section_id }}-{{ card_product.id }}"
+      class="badge badge--bottom-left badge--sale color-{{ settings.sale_badge_color_scheme }}"
+    >
+      {%- if badge_discount > 0 -%}{{ badge_discount }}% OFF{%- else -%}{{- 'products.product.on_sale' | t -}}{%- endif -%}
+    </span>
+  {%- endif -%}
+</div>

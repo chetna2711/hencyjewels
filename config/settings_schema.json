@@ -1277,6 +1277,193 @@
     ]
   },
   {
+    "name": "Custom Product Label",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "custom_label_enabled",
+        "label": "Show custom label",
+        "default": true
+      },
+      {
+        "type": "collection_list",
+        "id": "custom_label_collections",
+        "label": "Collections",
+        "limit": 50,
+        "info": "Show the label on products in any of the selected collections."
+      },
+      {
+        "type": "product_list",
+        "id": "custom_label_products",
+        "label": "Manual products",
+        "limit": 50,
+        "info": "Show the label on manually selected products."
+      },
+      {
+        "type": "text",
+        "id": "custom_label_text",
+        "label": "Label text",
+        "default": "Featured",
+        "placeholder": "e.g. Bestseller, New, Trending"
+      },
+      {
+        "type": "color",
+        "id": "custom_label_bg_color",
+        "label": "Label background color",
+        "default": "#BB7137"
+      },
+      {
+        "type": "color",
+        "id": "custom_label_text_color",
+        "label": "Label text color",
+        "default": "#FFFFFF"
+      }
+    ]
+  },
+  {
+    "name": "Buy 1 Get 1 Free (BOGO)",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "bogo_enabled",
+        "label": "Enable BOGO offer messaging",
+        "default": true
+      },
+      {
+        "type": "collection_list",
+        "id": "bogo_collections",
+        "label": "Eligible BOGO collections",
+        "limit": 20,
+        "info": "Products inside these collections will display the BOGO offer box on product pages and count toward the BOGO cart progress."
+      },
+      {
+        "type": "product_list",
+        "id": "bogo_products",
+        "label": "Additional eligible products (optional)",
+        "limit": 50,
+        "info": "Any extra manually selected products eligible for the BOGO offer."
+      },
+      {
+        "type": "url",
+        "id": "bogo_collection_url",
+        "label": "BOGO collection link",
+        "info": "Used for 'Browse BOGO Pieces' links in the cart reminder and product offer box. Defaults to the first selected collection if left blank."
+      },
+      {
+        "type": "checkbox",
+        "id": "bogo_repeatable",
+        "label": "Repeat offer for every 2 eligible items",
+        "default": false,
+        "info": "When unchecked, 2 or more eligible items unlocks the offer. When checked, odd counts (1, 3, 5...) prompt the customer to add 1 more item."
+      },
+      {
+        "type": "header",
+        "content": "Cart Drawer & Cart Page Reminder"
+      },
+      {
+        "type": "checkbox",
+        "id": "bogo_cart_reminder_enabled",
+        "label": "Show BOGO reminder in Cart Drawer & Cart Page",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "bogo_cart_progress_heading",
+        "label": "Almost there heading (1 item)",
+        "default": "You're Almost There! 🎁"
+      },
+      {
+        "type": "text",
+        "id": "bogo_cart_progress_text",
+        "label": "Almost there message (1 item)",
+        "default": "Add 1 More Eligible Product to Unlock Your FREE Gift!"
+      },
+      {
+        "type": "text",
+        "id": "bogo_cart_unlocked_heading",
+        "label": "Unlocked heading (2+ items)",
+        "default": "Congratulations! 🎉"
+      },
+      {
+        "type": "text",
+        "id": "bogo_cart_unlocked_text",
+        "label": "Unlocked message (2+ items)",
+        "default": "Your Buy 1 Get 1 Free offer is available at checkout!"
+      },
+      {
+        "type": "text",
+        "id": "bogo_cart_cta_label",
+        "label": "Add 2nd item link label",
+        "default": "Browse BOGO Pieces"
+      },
+      {
+        "type": "color",
+        "id": "bogo_cart_bg_color",
+        "label": "Reminder background color",
+        "default": "#FAF8F3"
+      },
+      {
+        "type": "color",
+        "id": "bogo_cart_accent_color",
+        "label": "Reminder accent color",
+        "default": "#BB7137"
+      },
+      {
+        "type": "color",
+        "id": "bogo_cart_text_color",
+        "label": "Reminder text color",
+        "default": "#1F0E08"
+      },
+      {
+        "type": "checkbox",
+        "id": "bogo_show_cart_discount_preview",
+        "label": "Show BOGO savings & estimated total in Cart",
+        "default": true,
+        "info": "Shows the BOGO savings row and estimated discounted total in Cart Drawer & Cart Page."
+      },
+      {
+        "type": "header",
+        "content": "BOGO Unlocked Popup"
+      },
+      {
+        "type": "checkbox",
+        "id": "bogo_popup_enabled",
+        "label": "Show popup when 2nd eligible product is added",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "bogo_popup_badge",
+        "label": "Popup badge text",
+        "default": "BUY 1 GET 1 FREE UNLOCKED"
+      },
+      {
+        "type": "text",
+        "id": "bogo_popup_heading",
+        "label": "Popup heading",
+        "default": "You Are Eligible for Buy 1 Get 1 Free! 🎉"
+      },
+      {
+        "type": "text",
+        "id": "bogo_popup_message",
+        "label": "Popup message",
+        "default": "Great choice! Your 1 FREE item discount will apply automatically at checkout."
+      },
+      {
+        "type": "text",
+        "id": "bogo_popup_checkout_label",
+        "label": "Popup checkout button label",
+        "default": "Proceed to Checkout"
+      },
+      {
+        "type": "text",
+        "id": "bogo_popup_continue_label",
+        "label": "Popup secondary button label",
+        "default": "Continue Shopping"
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.brand_information.name",
     "settings": [
       {

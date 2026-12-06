@@ -1,0 +1,31 @@
+{% comment %}
+  Renders the cart subtotal & estimated total, including the BOGO discount preview when active.
+
+  Accepts:
+  - bogo_discount: {Number} BOGO discount in smallest currency unit
+  - bogo_estimated_total: {Number} Cart total minus BOGO discount
+{% endcomment %}
+{%- if settings.bogo_show_cart_discount_preview and bogo_discount > 0 -%}
+  <div class="bogo-cart-summary">
+    <div class="bogo-cart-summary__row">
+      <span>Subtotal</span>
+      <span>{{ cart.total_price | money_with_currency }}</span>
+    </div>
+    <div class="bogo-cart-summary__row bogo-cart-summary__row--discount">
+      <span>🎁 Buy 1 Get 1 Free</span>
+      <span>-{{ bogo_discount | money_with_currency }}</span>
+    </div>
+  </div>
+  <div class="totals" role="status">
+    <h2 class="totals__total">{{ 'sections.cart.estimated_total' | t }}</h2>
+    <p class="totals__total-value bogo-cart-summary__total">
+      <s class="bogo-cart-summary__old-total">{{ cart.total_price | money_with_currency }}</s>
+      <span>{{ bogo_estimated_total | money_with_currency }}</span>
+    </p>
+  </div>
+{%- else -%}
+  <div class="totals" role="status">
+    <h2 class="totals__total">{{ 'sections.cart.estimated_total' | t }}</h2>
+    <p class="totals__total-value">{{ cart.total_price | money_with_currency }}</p>
+  </div>
+{%- endif -%}
