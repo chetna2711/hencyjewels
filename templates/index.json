@@ -133,11 +133,11 @@
           "name": "Scrolling announcements",
           "settings": {
             "enabled": true,
-            "message_1": "🎁 BUY 1 GET 1 FREE | Add 2 Products & Get 1 FREE!",
+            "message_1": "🎁   BUY ANY 2 MANGALSUTRA – PAY FOR JUST 1!",
             "link_1": "shopify://collections/buy-1-get-1-free",
-            "message_2": "🎁 BUY 1 GET 1 FREE | Add 2 Products & Get 1 FREE!",
+            "message_2": "🎁   BUY ANY 2 MANGALSUTRA – PAY FOR JUST 1!",
             "link_2": "shopify://collections/buy-1-get-1-free",
-            "message_3": "🎁 BUY 1 GET 1 FREE | Add 2 Products & Get 1 FREE!",
+            "message_3": "🎁   BUY ANY 2 MANGALSUTRA – PAY FOR JUST 1!",
             "link_3": "shopify://collections/buy-1-get-1-free",
             "message_4": "",
             "link_4": "",
@@ -148,9 +148,9 @@
             "font_size": 20,
             "bar_height": 50,
             "text_font": "climate_crisis_n4",
-            "background_color": "#BB7137",
+            "background_color": "#bb7137",
             "text_color": "#000000",
-            "separator_color": "#BB7137"
+            "separator_color": "#bb7137"
           },
           "blocks": {}
         }
