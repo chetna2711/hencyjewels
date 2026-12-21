@@ -439,6 +439,20 @@
     "shoppable_video_gallery_GHy8mA": {
       "type": "shoppable-video-gallery",
       "blocks": {
+        "video_Gh6Q4k": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/AQNRs7jRFNgiQLe9Lg7YqR9kzowx0_61vjRrcgfMK9PD24rP7v6ZNatsSjcUNbD3MPaBZQfUiIF4j1exQwx81xNj6LF_W3_ouqrI4QA.mp4",
+            "custom_video_url": "",
+            "product": "earrings-13",
+            "title": "",
+            "subtitle": "",
+            "enable_product_info": false,
+            "video_position": "center",
+            "show_play_icon": false,
+            "autoplay_preview": true
+          }
+        },
         "video_BKnbGK": {
           "type": "video",
           "settings": {
@@ -511,6 +525,7 @@
         }
       },
       "block_order": [
+        "video_Gh6Q4k",
         "video_BKnbGK",
         "video_ewT6Ve",
         "video_q3XW9R",
