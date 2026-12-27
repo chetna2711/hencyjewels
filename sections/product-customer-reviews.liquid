@@ -228,14 +228,13 @@
 
         <!-- Customer Email -->
         <div class="cr-form-group">
-          <label for="CrEmailInput-{{ section_id }}" class="cr-form-label">Email Address <span class="cr-required">*</span></label>
+          <label for="CrEmailInput-{{ section_id }}" class="cr-form-label">Email Address (Optional)</label>
           <input
             type="email"
             id="CrEmailInput-{{ section_id }}"
             name="email"
             class="cr-form-input"
             placeholder="your.email@example.com"
-            required
           >
           <span class="cr-form-hint">Your email stays strictly private and won't be published.</span>
         </div>
@@ -1700,12 +1699,18 @@
         galleryPhotos.forEach((item, idx) => {
           const thumb = document.createElement('div');
           thumb.className = 'cr-photo-thumb';
-          thumb.innerHTML = `
-            <img src="${item.url}" alt="${item.review.author || 'Review'} jewellery styling photo" loading="lazy">
-            <div class="cr-photo-thumb__overlay">
-              <span>★ ${item.review.rating || 5}</span>
-            </div>
-          `;
+          const img = document.createElement('img');
+          img.src = item.url || '';
+          img.alt = (item.review.author || 'Review') + ' jewellery styling photo';
+          img.loading = 'lazy';
+          const overlay = document.createElement('div');
+          overlay.className = 'cr-photo-thumb__overlay';
+          const badge = document.createElement('span');
+          const safeRating = Math.min(5, Math.max(1, parseInt(item.review.rating || 5, 10)));
+          badge.textContent = '★ ' + safeRating;
+          overlay.appendChild(badge);
+          thumb.appendChild(img);
+          thumb.appendChild(overlay);
           thumb.addEventListener('click', () => openLightbox(idx));
           photoTrack.appendChild(thumb);
         });
@@ -2034,7 +2039,7 @@
           author: author,
           rating: rating,
           date: 'Just now',
-          verified: true,
+          verified: false,
           location: location,
           title: title,
           content: content,

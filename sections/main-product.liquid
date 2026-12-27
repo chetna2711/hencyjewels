@@ -154,9 +154,7 @@
                       </span>
                     {%- endif -%}
                   </div>
-                  <p class="product__imitation-note" style="margin:0.4rem 0 0.8rem;font-size:1.25rem;line-height:1.4;color:#5a4a3a;background:#faf8f3;border-left:3px solid #bb7137;padding:0.5rem 0.9rem;border-radius:0 4px 4px 0;">
-                    <strong>Note:</strong> Imitation / fashion jewellery (gold-tone plated base metal). Not real gold or silver.
-                  </p>
+                
                   {%- if product.quantity_price_breaks_configured? -%}
                     <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
                       <span>{{ 'products.product.volume_pricing.note' | t }}</span>
@@ -879,6 +877,37 @@
                       {%- endfor -%}
                     </div>
                   </div>
+                {%- when 'delivery_estimate' -%}
+                  <div
+                    class="product-delivery-estimate"
+                    data-delivery-estimate
+                    data-min-days="{{ block.settings.min_days | default: 3 }}"
+                    data-max-days="{{ block.settings.max_days | default: 7 }}"
+                    data-skip-sunday="{{ block.settings.skip_sunday }}"
+                    style="
+                      --de-bg: {{ block.settings.bg_color | default: '#faf8f3' }};
+                      --de-border: {{ block.settings.border_color | default: '#e6dfd1' }};
+                      --de-icon: {{ block.settings.icon_color | default: '#c5a059' }};
+                      --de-text: {{ block.settings.text_color | default: '#5a5147' }};
+                      --de-date: {{ block.settings.date_color | default: '#1f0e08' }};
+                    "
+                    {{ block.shopify_attributes }}
+                  >
+                    <span class="product-delivery-estimate__icon" aria-hidden="true">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="1" y="5" width="14" height="11" rx="0.5"></rect>
+                        <path d="M15 9h4.2l2.8 3.2V16h-7V9z"></path>
+                        <circle cx="6" cy="17.5" r="2"></circle>
+                        <circle cx="17.5" cy="17.5" r="2"></circle>
+                      </svg>
+                    </span>
+                    <p class="product-delivery-estimate__text">
+                      {{ block.settings.prefix_text | default: 'Order today, delivered' | escape }}
+                      <strong class="product-delivery-estimate__dates" data-delivery-dates>
+                        {{- block.settings.min_days | default: 3 }}–{{ block.settings.max_days | default: 7 }} business days
+                      </strong>
+                    </p>
+                  </div>
                 {%- when 'pincode_checker' -%}
                   <div class="product-pincode-checker" {{ block.shopify_attributes }} data-pincode-checker>
                     <div class="product-pincode-checker__label">
@@ -1001,6 +1030,45 @@
     </button>
   </div>
   <style>
+    .product-delivery-estimate {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      width: 100%;
+      padding: 1.3rem 1.8rem;
+      margin: 1.4rem 0;
+      background-color: var(--de-bg, #faf8f3);
+      border: 1px solid var(--de-border, #e6dfd1);
+      border-radius: 2px;
+      box-sizing: border-box;
+    }
+    .product-delivery-estimate__icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--de-icon, #c5a059);
+    }
+    .product-delivery-estimate__text {
+      margin: 0;
+      font-size: 1.4rem;
+      line-height: 1.4;
+      color: var(--de-text, #5a5147);
+      letter-spacing: 0.01em;
+    }
+    .product-delivery-estimate__dates {
+      color: var(--de-date, #1f0e08);
+      font-weight: 700;
+    }
+    @media screen and (max-width: 749px) {
+      .product-delivery-estimate {
+        padding: 1.1rem 1.4rem;
+        gap: 1rem;
+      }
+      .product-delivery-estimate__text {
+        font-size: 1.3rem;
+      }
+    }
     .hj-sticky-atc {
       display: none;
     }
@@ -1120,6 +1188,52 @@
           }
         } catch(err) {}
       });
+
+      // Dynamic Delivery Date Estimate (IST / Asia/Kolkata)
+      (function updateDeliveryEstimates() {
+        function addDays(baseDate, count, skipSunday) {
+          const d = new Date(baseDate.getTime());
+          let added = 0;
+          while (added < count) {
+            d.setDate(d.getDate() + 1);
+            if (skipSunday && d.getDay() === 0) continue;
+            added++;
+          }
+          return d;
+        }
+        function formatEstDate(d) {
+          const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+          const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+          const dd = String(d.getDate()).padStart(2, '0');
+          return days[d.getDay()] + ', ' + dd + ' ' + months[d.getMonth()];
+        }
+        function getIstToday() {
+          try {
+            const parts = new Intl.DateTimeFormat('en-CA', {
+              timeZone: 'Asia/Kolkata',
+              year: 'numeric',
+              month: '2-digit',
+              day: '2-digit'
+            }).formatToParts(new Date());
+            const map = {};
+            parts.forEach(function(p) { map[p.type] = p.value; });
+            return new Date(Number(map.year), Number(map.month) - 1, Number(map.day));
+          } catch (e) {
+            return new Date();
+          }
+        }
+        document.querySelectorAll('[data-delivery-estimate]').forEach(function(el) {
+          const out = el.querySelector('[data-delivery-dates]');
+          if (!out) return;
+          const minDays = Math.max(1, parseInt(el.dataset.minDays || '3', 10));
+          const maxDays = Math.max(minDays, parseInt(el.dataset.maxDays || '7', 10));
+          const skipSunday = el.dataset.skipSunday !== 'false';
+          const today = getIstToday();
+          const start = addDays(today, minDays, skipSunday);
+          const end = addDays(today, maxDays, skipSunday);
+          out.textContent = formatEstDate(start) + ' – ' + formatEstDate(end);
+        });
+      })();
 
       // Smooth Accordion Open & Close Animation
       document.addEventListener('click', function(e) {
@@ -2894,6 +3008,73 @@
           "id": "feature_4_title",
           "default": "Cash On Delivery",
           "label": "Feature 4 Title"
+        }
+      ]
+    },
+    {
+      "type": "delivery_estimate",
+      "name": "Delivery Date Estimate",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "prefix_text",
+          "default": "Order today, delivered",
+          "label": "Prefix text"
+        },
+        {
+          "type": "range",
+          "id": "min_days",
+          "min": 1,
+          "max": 14,
+          "step": 1,
+          "default": 3,
+          "label": "Minimum delivery days"
+        },
+        {
+          "type": "range",
+          "id": "max_days",
+          "min": 2,
+          "max": 21,
+          "step": 1,
+          "default": 7,
+          "label": "Maximum delivery days"
+        },
+        {
+          "type": "checkbox",
+          "id": "skip_sunday",
+          "default": true,
+          "label": "Skip Sundays when calculating dates"
+        },
+        {
+          "type": "color",
+          "id": "bg_color",
+          "default": "#faf8f3",
+          "label": "Background color"
+        },
+        {
+          "type": "color",
+          "id": "border_color",
+          "default": "#e6dfd1",
+          "label": "Border color"
+        },
+        {
+          "type": "color",
+          "id": "icon_color",
+          "default": "#c5a059",
+          "label": "Truck icon color"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "default": "#5a5147",
+          "label": "Text color"
+        },
+        {
+          "type": "color",
+          "id": "date_color",
+          "default": "#1f0e08",
+          "label": "Bold date text color"
         }
       ]
     },

@@ -843,73 +843,7 @@
       }
     } catch (e) {}
 
-    // Fallback luxury reviews if none found yet
-    const fallbackReviews = [
-      {
-        id: 'fb_1',
-        author: 'Minu',
-        location: 'Baroda',
-        rating: 5,
-        title: 'Good Product',
-        content: 'The Bracelet is so pretty.Good quality finish and the packaging made it feel like a fine luxury gift.',
-        photos: ['https://lh3.googleusercontent.com/d/1raw10a4pFhsiSafzESxSe_2aaxfNtgtZ=w1000'],
-        productTitle: 'Noir Beaded Bracelet',
-        productUrl: '/products/bracelet-6',
-        productImage: 'https://cdn.shopify.com/s/files/1/0850/0376/3960/files/7-1_105eb7a1-ebe8-4ce3-9561-8a158918436d.jpg?v=1792045075'
-      },
-      {
-        id: 'fb_2',
-        author: 'Krishna kanika',
-        location: 'Pune',
-        rating: 5,
-        title: 'Lovely nackless set very good quality',
-        content: 'Product quality badhiya hai must set hai',
-        photos: ['https://lh3.googleusercontent.com/d/1FhkHaJ41jKIWxodeX9NLvcV8wlyLj0By=w1000'],
-        productTitle: 'Royal Blue Emerald-Cut Crystal Necklace and Earring Set',
-        productUrl: '/products/necklace-set-6',
-        productImage: 'https://cdn.shopify.com/s/files/1/0850/0376/3960/files/8-1_5817fe09-b015-409d-ac18-ce09b16fabee.jpg?v=1793166060'
-      },
-      {
-        id: 'fb_3',
-        author: 'Nirali Gohil',
-        location: 'Ahemdabad',
-        rating: 5,
-        title: 'Really Good Necklace',
-        content: 'The Necklace is really beautiful.',
-        photos: ['https://lh3.googleusercontent.com/d/19qtzTRbLpCJ_A8UB5Qdvkb_P2mEBrIrJ=w1000'],
-        productTitle: 'Gold Square Red Gemstone Necklace',
-        productUrl: '/products/necklace-6',
-        productImage: 'https://cdn.shopify.com/s/files/1/0850/0376/3960/files/7-4_f10a9c14-d8b7-4290-8763-be08133dc805.jpg?v=1791877453'
-      },
-      {
-        id: 'fb_4',
-        author: 'Asmita',
-        location: 'Mumbai',
-        rating: 5,
-        title: 'Very good product',
-        content: 'Awesome product with elegant gold filigree finish.',
-        photos: ['https://lh3.googleusercontent.com/d/1JHdYpeI4UnVqPDIGUfdH0MeHqbOPn2hE=w1000'],
-        productTitle: 'Gold Filigree Mangalsutra with Black Beads',
-        productUrl: '/products/mangalsutra-25',
-        productImage: 'https://cdn.shopify.com/s/files/1/0850/0376/3960/files/23-1.jpg?v=1791799643'
-      },
-      {
-        id: 'fb_5',
-        author: 'Chetna Kanak',
-        location: 'Surat',
-        rating: 5,
-        title: 'Statement Necklace Sets',
-        content: 'Elegant necklace sets designed to add the perfect finishing touch to every occasion.',
-        photos: ['https://lh3.googleusercontent.com/d/1UXyjt_6B-7-U2KXEfrAbPvVSVTQrkSBV=w1000'],
-        productTitle: 'Oval Halo Gemstone Necklace & Earrings Set',
-        productUrl: '/products/jewellery-set-8',
-        productImage: 'https://cdn.shopify.com/s/files/1/0850/0376/3960/files/GoldenOvalGemstoneJewellerySet.png?v=1791698290'
-      }
-    ];
-
-    if (reviewsList.length === 0) {
-      reviewsList = [];
-    }
+    // Reviews are loaded from product metafields, local preview, and live webhook.
 
     // Deduplicate reviews
     const seen = new Set();
@@ -1260,58 +1194,11 @@
       async function fetchAllSliderReviews() {
         try {
           let cloudReviews = [];
-          
-          // 1. Try global getReviews endpoints (all=1 & productId=all)
-          const endpointsToTry = [
-            webhookUrl + (webhookUrl.includes('?') ? '&' : '?') + 'action=getReviews&all=1',
-            webhookUrl + (webhookUrl.includes('?') ? '&' : '?') + 'action=getReviews&productId=all',
-            webhookUrl + (webhookUrl.includes('?') ? '&' : '?') + 'action=getReviews'
-          ];
-
-          for (const ep of endpointsToTry) {
-            try {
-              const res = await fetch(ep);
-              const data = await res.json();
-              if (Array.isArray(data) && data.length > 0) {
-                cloudReviews = data;
-                break;
-              }
-            } catch (e) {}
-          }
-
-          // 2. If global query returns empty (e.g. before Webhook re-deployment),
-          // parallel-fetch across all store product IDs dynamically!
-          if (cloudReviews.length === 0) {
-            let pidsToFetch = [
-              '15453389095160',
-              '15417808912632',
-              '15411589742840',
-              '15408898343160',
-              '15405932675320'
-            ];
-
-            try {
-              const storeIdsRaw = document.getElementById('ArsProductIds-{{ section_id }}');
-              if (storeIdsRaw && storeIdsRaw.textContent.trim()) {
-                const parsedIds = JSON.parse(storeIdsRaw.textContent.trim());
-                if (Array.isArray(parsedIds)) {
-                  pidsToFetch = Array.from(new Set([...pidsToFetch, ...parsedIds.map(String)]));
-                }
-              }
-            } catch (e) {}
-
-            const responses = await Promise.all(
-              pidsToFetch.map(pid =>
-                fetch(webhookUrl + (webhookUrl.includes('?') ? '&' : '?') + 'action=getReviews&productId=' + encodeURIComponent(pid))
-                  .then(r => r.json())
-                  .catch(() => [])
-              )
-            );
-            responses.forEach(arr => {
-              if (Array.isArray(arr) && arr.length > 0) {
-                cloudReviews = cloudReviews.concat(arr);
-              }
-            });
+          const sep = webhookUrl.includes('?') ? '&' : '?';
+          const res = await fetch(webhookUrl + sep + 'action=getReviews&all=1');
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            cloudReviews = data;
           }
 
           if (Array.isArray(cloudReviews) && cloudReviews.length > 0) {
