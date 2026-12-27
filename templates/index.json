@@ -453,6 +453,20 @@
             "autoplay_preview": true
           }
         },
+        "video_3DLBn3": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/AQPYQZGtG1bQF4P2gXOQhM0g8QYKoTEWi88DYv2n_0QTWK75oJS2BFv4QnD-oYQk2MhTCtDh6awdtvqui86f1Ni5TdRcCF-AesX8Qkw.mp4",
+            "custom_video_url": "",
+            "product": "",
+            "title": "",
+            "subtitle": "",
+            "enable_product_info": true,
+            "video_position": "center",
+            "show_play_icon": true,
+            "autoplay_preview": true
+          }
+        },
         "video_BKnbGK": {
           "type": "video",
           "settings": {
@@ -526,6 +540,7 @@
       },
       "block_order": [
         "video_Gh6Q4k",
+        "video_3DLBn3",
         "video_BKnbGK",
         "video_ewT6Ve",
         "video_q3XW9R",
