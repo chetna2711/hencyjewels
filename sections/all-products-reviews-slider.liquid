@@ -196,13 +196,30 @@
       {%- endif -%}
     </div>
 
-    <!-- Bottom Controls (Dots & Bottom Arrows) -->
+    <!-- Bottom Controls (Luxury Navigation Pill) -->
     <div class="ars-bottom-controls">
       {%- if section.settings.show_dots -%}
-        <div class="ars-dots" data-ars-dots role="tablist" aria-label="Review pagination"></div>
+        <div class="ars-nav-wrap" data-ars-nav-wrap>
+          <div class="ars-nav-pill" role="group" aria-label="Review pagination">
+            <button type="button" class="ars-pill-arrow ars-pill-arrow--prev" data-ars-prev aria-label="Previous review">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+
+            <div class="ars-dots" data-ars-dots></div>
+
+            <button type="button" class="ars-pill-arrow ars-pill-arrow--next" data-ars-next aria-label="Next review">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+
+          <div class="ars-swipe-hint" data-ars-swipe-hint aria-hidden="true">
+            <span data-ars-swipe-text>Swipe to explore more reviews</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg>
+          </div>
+        </div>
       {%- endif -%}
 
-      {%- if section.settings.show_arrows and section.settings.arrow_position == 'bottom' -%}
+      {%- if section.settings.show_arrows and section.settings.arrow_position == 'bottom' and section.settings.show_dots == false -%}
         <div class="ars-arrows ars-arrows--bottom">
           <button type="button" class="ars-arrow ars-arrow--prev" data-ars-prev aria-label="Previous review">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"></polyline></svg>
@@ -355,13 +372,16 @@
   }
 
   @media screen and (max-width: 749px) {
+    #AllReviewsSlider-{{ section_id }} .ars-track {
+      gap: 12px;
+    }
     #AllReviewsSlider-{{ section_id }} .ars-slide {
       {% if columns_mobile == 2 or columns_mobile_raw == '2' %}
-        flex: 0 0 calc((100% - var(--ars-gap)) / 2);
-        max-width: calc((100% - var(--ars-gap)) / 2);
+        flex: 0 0 calc((100% - 12px) / 2);
+        max-width: calc((100% - 12px) / 2);
       {% else %}
-        flex: 0 0 100%;
-        max-width: 100%;
+        flex: 0 0 88%;
+        max-width: 88%;
       {% endif %}
     }
   }
@@ -739,6 +759,10 @@
     right: -1.8rem;
   }
   @media screen and (max-width: 749px) {
+    #AllReviewsSlider-{{ section_id }} {
+      padding-top: min(var(--ars-pt), 24px);
+      padding-bottom: min(var(--ars-pb), 20px);
+    }
     #AllReviewsSlider-{{ section_id }} .ars-slider-wrap--sides {
       padding: 0;
     }
@@ -747,33 +771,170 @@
     }
   }
 
-  /* Bottom Controls: Dots & Arrows */
+  /* Bottom Controls: Luxury Navigation Pill */
   #AllReviewsSlider-{{ section_id }} .ars-bottom-controls {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 2rem;
-    margin-top: 3rem;
+    margin-top: 1.8rem;
+  }
+  #AllReviewsSlider-{{ section_id }} .ars-nav-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+    max-width: 100%;
+  }
+  #AllReviewsSlider-{{ section_id }} .ars-nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 0.5rem 0.55rem;
+    background: #ffffff;
+    border: 1.5px solid rgba(197, 160, 89, 0.45);
+    border-radius: 999px;
+    box-shadow: 0 6px 20px rgba(197, 160, 89, 0.14), 0 2px 6px rgba(0, 0, 0, 0.03);
+    max-width: 100%;
+  }
+  #AllReviewsSlider-{{ section_id }} .ars-pill-arrow {
+    width: 3.4rem;
+    height: 3.4rem;
+    border-radius: 50%;
+    border: 1px solid rgba(197, 160, 89, 0.48);
+    background: #faf6ee;
+    color: #5b4319;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+  }
+  #AllReviewsSlider-{{ section_id }} .ars-pill-arrow svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    stroke: currentColor;
+    fill: none;
+  }
+  #AllReviewsSlider-{{ section_id }} .ars-pill-arrow--next:not(:disabled) {
+    background: var(--ars-gold, #c5a059);
+    border-color: var(--ars-gold, #c5a059);
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(197, 160, 89, 0.35);
+  }
+  #AllReviewsSlider-{{ section_id }} .ars-pill-arrow:hover:not(:disabled) {
+    background: #b38d46;
+    border-color: #b38d46;
+    color: #ffffff;
+    transform: scale(1.06);
+  }
+  #AllReviewsSlider-{{ section_id }} .ars-pill-arrow:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+  #AllReviewsSlider-{{ section_id }} .ars-pill-arrow:disabled {
+    background: #f6f2ea;
+    border-color: rgba(197, 160, 89, 0.25);
+    color: rgba(91, 67, 25, 0.35);
+    cursor: not-allowed;
+    box-shadow: none;
   }
   #AllReviewsSlider-{{ section_id }} .ars-dots {
     display: flex;
-    gap: 0.8rem;
+    gap: 1.1rem;
     align-items: center;
+    justify-content: center;
+    min-width: 0;
+    flex-wrap: nowrap;
   }
-  #AllReviewsSlider-{{ section_id }} .ars-dot {
-    width: 1rem;
-    height: 1rem;
-    border-radius: 50%;
-    background: rgba(197, 160, 89, 0.3);
+  #AllReviewsSlider-{{ section_id }} .ars-progress-btn {
+    display: flex;
+    align-items: center;
+    padding: 0.8rem 0;
+    background: transparent;
     border: none;
-    padding: 0;
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    flex-shrink: 1;
+    width: 14rem;
+    max-width: 34vw;
   }
-  #AllReviewsSlider-{{ section_id }} .ars-dot.is-active {
-    width: 2.8rem;
-    border-radius: 1rem;
-    background: var(--ars-gold);
+  #AllReviewsSlider-{{ section_id }} .ars-progress-btn:focus-visible {
+    outline: 2px solid var(--ars-gold, #c5a059);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  #AllReviewsSlider-{{ section_id }} .ars-progress-track {
+    position: relative;
+    width: 100%;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: rgba(197, 160, 89, 0.22);
+    overflow: hidden;
+  }
+  #AllReviewsSlider-{{ section_id }} .ars-progress-fill {
+    display: block;
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: var(--ars-gold, #c5a059);
+    transition: width 0.3s ease;
+  }
+  #AllReviewsSlider-{{ section_id }} .ars-dots-counter {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #2e261e;
+    letter-spacing: 0.03em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  #AllReviewsSlider-{{ section_id }} .ars-swipe-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #7d5f29;
+    transition: opacity 0.25s ease;
+  }
+  #AllReviewsSlider-{{ section_id }} .ars-swipe-hint svg {
+    width: 1.35rem;
+    height: 1.35rem;
+    stroke: currentColor;
+    fill: none;
+    animation: arsNudge 1.8s ease-in-out infinite;
+  }
+  #AllReviewsSlider-{{ section_id }} .ars-swipe-hint.is-end svg {
+    display: none;
+  }
+  @keyframes arsNudge {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(4px); }
+  }
+  @media screen and (min-width: 750px) {
+    #AllReviewsSlider-{{ section_id }} .ars-swipe-hint {
+      display: none;
+    }
+  }
+  @media screen and (max-width: 749px) {
+    #AllReviewsSlider-{{ section_id }} .ars-nav-pill {
+      gap: 0.9rem;
+      padding: 0.4rem 0.45rem;
+    }
+    #AllReviewsSlider-{{ section_id }} .ars-pill-arrow {
+      width: 3.2rem;
+      height: 3.2rem;
+    }
+    #AllReviewsSlider-{{ section_id }} .ars-progress-btn {
+      width: 10rem;
+      max-width: 30vw;
+    }
+    #AllReviewsSlider-{{ section_id }} .ars-dots-counter {
+      font-size: 1.2rem;
+    }
   }
 
   /* Loading Spinner */
@@ -978,6 +1139,13 @@
       return parseInt(root.dataset.columnsDesktop || 3, 10);
     }
 
+    const navWrap = root.querySelector('[data-ars-nav-wrap]');
+    const swipeHint = root.querySelector('[data-ars-swipe-hint]');
+    const swipeText = root.querySelector('[data-ars-swipe-text]');
+    let totalDots = 0;
+    let totalSlidesCount = 0;
+    let visibleSlidesCount = 1;
+
     function buildDots() {
       if (!dotsContainer) return;
       dotsContainer.innerHTML = '';
@@ -985,30 +1153,110 @@
       const totalSlides = slides.length;
       const visible = getSlidesVisible();
       const dotCount = Math.max(1, totalSlides - visible + 1);
+      totalDots = dotCount;
+      totalSlidesCount = totalSlides;
+      visibleSlidesCount = visible;
 
       if (dotCount <= 1) {
+        if (navWrap) navWrap.style.display = 'none';
         dotsContainer.style.display = 'none';
         return;
       }
+      if (navWrap) navWrap.style.display = 'flex';
       dotsContainer.style.display = 'flex';
 
-      for (let i = 0; i < dotCount; i++) {
-        const dot = document.createElement('button');
-        dot.type = 'button';
-        dot.className = 'ars-dot' + (i === 0 ? ' is-active' : '');
-        dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
-        dot.addEventListener('click', () => scrollToSlide(i));
-        dotsContainer.appendChild(dot);
+      const progressBtn = document.createElement('button');
+      progressBtn.type = 'button';
+      progressBtn.className = 'ars-progress-btn';
+      progressBtn.setAttribute('aria-label', 'Jump to review slide');
+      progressBtn.dataset.arsProgressBtn = 'true';
+
+      const progressTrack = document.createElement('span');
+      progressTrack.className = 'ars-progress-track';
+      progressTrack.setAttribute('role', 'progressbar');
+      progressTrack.setAttribute('aria-valuemin', '1');
+      progressTrack.setAttribute('aria-valuemax', String(dotCount));
+      progressTrack.setAttribute('aria-valuenow', '1');
+      progressTrack.dataset.arsProgressTrack = 'true';
+
+      const progressFill = document.createElement('span');
+      progressFill.className = 'ars-progress-fill';
+      progressFill.dataset.arsProgressFill = 'true';
+
+      progressTrack.appendChild(progressFill);
+      progressBtn.appendChild(progressTrack);
+
+      progressBtn.addEventListener('click', (e) => {
+        const rect = progressTrack.getBoundingClientRect();
+        if (rect.width <= 0) return;
+        const ratio = Math.max(0, Math.min(0.9999, (e.clientX - rect.left) / rect.width));
+        const targetIndex = Math.floor(ratio * totalDots);
+        scrollToSlide(targetIndex);
+      });
+
+      progressBtn.addEventListener('keydown', (e) => {
+        const current = parseInt(progressTrack.getAttribute('aria-valuenow') || '1', 10) - 1;
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          scrollToSlide(Math.min(totalDots - 1, current + 1));
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          scrollToSlide(Math.max(0, current - 1));
+        }
+      });
+
+      const counter = document.createElement('span');
+      counter.className = 'ars-dots-counter';
+      counter.dataset.arsCounter = 'true';
+      counter.textContent = formatCounterLabel(0);
+
+      dotsContainer.appendChild(progressBtn);
+      dotsContainer.appendChild(counter);
+
+      if (swipeText) {
+        swipeText.textContent = `Swipe to read all ${totalSlidesCount} reviews`;
       }
+
+      updateActiveDot(0);
+    }
+
+    function formatCounterLabel(safeIndex) {
+      if (visibleSlidesCount > 1 && totalSlidesCount > visibleSlidesCount) {
+        const rangeStart = safeIndex + 1;
+        const rangeEnd = Math.min(totalSlidesCount, safeIndex + visibleSlidesCount);
+        return `${rangeStart}–${rangeEnd} / ${totalSlidesCount}`;
+      }
+      return `${safeIndex + 1} / ${totalSlidesCount}`;
     }
 
     function updateActiveDot(index) {
-      if (!dotsContainer) return;
-      const dots = dotsContainer.querySelectorAll('.ars-dot');
-      dots.forEach((d, idx) => {
-        if (idx === index) d.classList.add('is-active');
-        else d.classList.remove('is-active');
-      });
+      if (!dotsContainer || totalDots === 0) return;
+      const safeIndex = Math.max(0, Math.min(totalDots - 1, index));
+      const pct = ((safeIndex + 1) / totalDots) * 100;
+
+      const fill = dotsContainer.querySelector('[data-ars-progress-fill]');
+      if (fill) {
+        fill.style.width = `${pct}%`;
+      }
+
+      const progressTrack = dotsContainer.querySelector('[data-ars-progress-track]');
+      if (progressTrack) {
+        progressTrack.setAttribute('aria-valuenow', String(safeIndex + 1));
+        progressTrack.setAttribute('aria-valuetext', `Showing ${formatCounterLabel(safeIndex)} reviews`);
+      }
+
+      const counter = dotsContainer.querySelector('[data-ars-counter]');
+      if (counter) {
+        counter.textContent = formatCounterLabel(safeIndex);
+      }
+
+      if (swipeHint && swipeText) {
+        const atEnd = safeIndex >= totalDots - 1;
+        swipeHint.classList.toggle('is-end', atEnd);
+        swipeText.textContent = atEnd
+          ? `All ${totalSlidesCount} reviews viewed`
+          : `Swipe to read all ${totalSlidesCount} reviews`;
+      }
     }
 
     function scrollToSlide(index) {
@@ -1054,7 +1302,9 @@
       btn.addEventListener('click', () => {
         const slides = track.querySelectorAll('.ars-slide');
         if (slides.length === 0) return;
-        const slideWidth = slides[0].offsetWidth + parseInt(root.style.getPropertyValue('--ars-gap') || 20, 10);
+        const slideWidth = slides.length > 1
+          ? (slides[1].offsetLeft - slides[0].offsetLeft)
+          : slides[0].offsetWidth;
         viewport.scrollBy({ left: -slideWidth, behavior: 'smooth' });
       });
     });
@@ -1063,7 +1313,9 @@
       btn.addEventListener('click', () => {
         const slides = track.querySelectorAll('.ars-slide');
         if (slides.length === 0) return;
-        const slideWidth = slides[0].offsetWidth + parseInt(root.style.getPropertyValue('--ars-gap') || 20, 10);
+        const slideWidth = slides.length > 1
+          ? (slides[1].offsetLeft - slides[0].offsetLeft)
+          : slides[0].offsetWidth;
         const maxScrollLeft = viewport.scrollWidth - viewport.clientWidth;
         if (viewport.scrollLeft >= maxScrollLeft - 10) {
           viewport.scrollTo({ left: 0, behavior: 'smooth' });
