@@ -32,6 +32,10 @@
         totalEl.closest('.bogo-popup__summary-row').hidden = !totalText;
       }
 
+      const drawer = document.querySelector('cart-drawer');
+      if (drawer && drawer.classList.contains('active') && typeof drawer.close === 'function') {
+        drawer.close();
+      }
       lastActiveElement = document.activeElement;
       popup.hidden = false;
       requestAnimationFrame(() => {

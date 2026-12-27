@@ -19,7 +19,8 @@ if (!customElements.get('product-form')) {
 
       onSubmitHandler(evt) {
         evt.preventDefault();
-        if (this.submitButton.getAttribute('aria-disabled') === 'true') return;
+        if (this.isSubmitting || this.submitButton.getAttribute('aria-disabled') === 'true') return;
+        this.isSubmitting = true;
 
         this.handleErrorMessage();
 
@@ -111,6 +112,7 @@ if (!customElements.get('product-form')) {
             linesUpdateDeferred?.reject(e);
           })
           .finally(() => {
+            this.isSubmitting = false;
             this.submitButton.classList.remove('loading');
             if (this.cart && this.cart.classList.contains('is-empty')) this.cart.classList.remove('is-empty');
             if (!this.error) this.submitButton.removeAttribute('aria-disabled');

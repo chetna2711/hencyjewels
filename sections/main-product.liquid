@@ -40,7 +40,6 @@
   {%- endstyle -%}
 
   <script src="{{ 'product-info.js' | asset_url }}" defer="defer"></script>
-  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
   {%- if product.quantity_price_breaks_configured? -%}
     <script src="{{ 'show-more.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'price-per-item.js' | asset_url }}" defer="defer"></script>
@@ -115,7 +114,7 @@
                 {%- when 'title' -%}
                   <div class="product__title" {{ block.shopify_attributes }}>
                     <div class="product__title-row">
-                      <h2>{{ product.title | escape }}</h2>
+                      <h1 class="h2">{{ product.title | escape }}</h1>
                       {%- if section.settings.show_title_wishlist -%}
                         <button
                           type="button"
@@ -131,11 +130,6 @@
                         </button>
                       {%- endif -%}
                     </div>
-                    <a href="{{ product.url }}" class="product__title">
-                      <h2 class="h1">
-                        {{ product.title | escape }}
-                      </h2>
-                    </a>
                   </div>
                 {%- when 'price' -%}
                   <div id="price-{{ section.id }}" class="product__price-row" role="status" {{ block.shopify_attributes }}>
@@ -145,12 +139,24 @@
                       show_badges: true,
                       price_class: 'price--large'
                     -%}
+                    {%- assign pdp_variant = product.selected_or_first_available_variant -%}
+                    {%- if pdp_variant.compare_at_price > pdp_variant.price and pdp_variant.available -%}
+                      {%- assign pdp_discount_pct = pdp_variant.compare_at_price | minus: pdp_variant.price | times: 100.0 | divided_by: pdp_variant.compare_at_price | round -%}
+                      {%- if pdp_discount_pct > 0 -%}
+                        <span class="badge badge--sale color-{{ settings.sale_badge_color_scheme }}" style="margin-left:0.4rem;">
+                          {{ pdp_discount_pct }}% OFF
+                        </span>
+                      {%- endif -%}
+                    {%- endif -%}
                     {%- if show_product_custom_label == 'true' -%}
                       <span class="badge badge--custom-label product__info-custom-label">
                         {{- settings.custom_label_text | escape -}}
                       </span>
                     {%- endif -%}
                   </div>
+                  <p class="product__imitation-note" style="margin:0.4rem 0 0.8rem;font-size:1.25rem;line-height:1.4;color:#5a4a3a;background:#faf8f3;border-left:3px solid #bb7137;padding:0.5rem 0.9rem;border-radius:0 4px 4px 0;">
+                    <strong>Note:</strong> Imitation / fashion jewellery (gold-tone plated base metal). Not real gold or silver.
+                  </p>
                   {%- if product.quantity_price_breaks_configured? -%}
                     <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
                       <span>{{ 'products.product.volume_pricing.note' | t }}</span>
@@ -963,6 +969,123 @@
       </script>
     </div>
   </product-component>
+
+  {%- assign sticky_variant = product.selected_or_first_available_variant -%}
+  <div
+    id="StickyAtc-{{ section.id }}"
+    class="hj-sticky-atc"
+    role="region"
+    aria-label="Quick add to cart"
+    aria-hidden="true"
+  >
+    <div class="hj-sticky-atc__info">
+      <p class="hj-sticky-atc__title">{{ product.title | escape }}</p>
+      <p class="hj-sticky-atc__price">
+        {{ sticky_variant.price | money_with_currency }}
+        {%- if sticky_variant.compare_at_price > sticky_variant.price -%}
+          <s>{{ sticky_variant.compare_at_price | money_with_currency }}</s>
+        {%- endif -%}
+      </p>
+    </div>
+    <button
+      type="button"
+      class="hj-sticky-atc__btn button button--primary"
+      data-sticky-atc-trigger
+      {% unless sticky_variant.available %}disabled{% endunless %}
+    >
+      {%- if sticky_variant.available -%}
+        {{ 'products.product.add_to_cart' | t }}
+      {%- else -%}
+        {{ 'products.product.sold_out' | t }}
+      {%- endif -%}
+    </button>
+  </div>
+  <style>
+    .hj-sticky-atc {
+      display: none;
+    }
+    @media screen and (max-width: 749px) {
+      .hj-sticky-atc {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 950;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.2rem;
+        padding: 1rem 1.4rem calc(1rem + env(safe-area-inset-bottom, 0px));
+        background: #faf8f3;
+        border-top: 1px solid #d9cbb6;
+        box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.12);
+        transform: translateY(110%);
+        transition: transform 0.25s ease;
+      }
+      .hj-sticky-atc.is-visible {
+        transform: translateY(0);
+      }
+      .hj-sticky-atc__info {
+        min-width: 0;
+        flex: 1;
+      }
+      .hj-sticky-atc__title {
+        margin: 0;
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #1f0e08;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .hj-sticky-atc__price {
+        margin: 0.2rem 0 0;
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: #bb7137;
+      }
+      .hj-sticky-atc__price s {
+        margin-left: 0.5rem;
+        font-size: 1.15rem;
+        font-weight: 400;
+        color: #777168;
+      }
+      .hj-sticky-atc__btn {
+        flex-shrink: 0;
+        min-height: 4.4rem;
+        padding: 0 1.8rem;
+        font-size: 1.25rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+    }
+  </style>
+  <script>
+    (function() {
+      const stickyBar = document.getElementById('StickyAtc-{{ section.id }}');
+      const mainBtn = document.getElementById('ProductSubmitButton-{{ section.id }}');
+      if (!stickyBar || !mainBtn) return;
+      const trigger = stickyBar.querySelector('[data-sticky-atc-trigger]');
+      if (trigger) {
+        trigger.addEventListener('click', function() {
+          if (mainBtn.disabled) return;
+          mainBtn.click();
+        });
+      }
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(function(entries) {
+          const entry = entries[0];
+          const isMobile = window.innerWidth < 750;
+          const show = isMobile && !entry.isIntersecting && entry.boundingClientRect.top < 0;
+          stickyBar.classList.toggle('is-visible', show);
+          stickyBar.setAttribute('aria-hidden', show ? 'false' : 'true');
+          document.body.classList.toggle('has-sticky-atc', show);
+        }, { threshold: 0 });
+        io.observe(mainBtn);
+      }
+    })();
+  </script>
 
   <script>
     (function() {
@@ -2725,7 +2848,7 @@
         {
           "type": "text",
           "id": "feature_2_title",
-          "default": "2 Days Return",
+          "default": "48-Hr Damaged Return",
           "label": "Feature 2 Title"
         },
         {

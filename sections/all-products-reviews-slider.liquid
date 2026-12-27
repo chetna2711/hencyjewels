@@ -908,7 +908,7 @@
     ];
 
     if (reviewsList.length === 0) {
-      reviewsList = fallbackReviews;
+      reviewsList = [];
     }
 
     // Deduplicate reviews
@@ -961,21 +961,24 @@
       let productBadgeHtml = '';
       if (showProductBadge && rev.productTitle) {
         const pImg = rev.productImage || '';
-        productBadgeHtml = `
-          <a href="${escapeHtml(rev.productUrl || '#')}" class="ars-product-row" title="View ${escapeHtml(rev.productTitle)}">
-            ${pImg ? `<img src="${escapeHtml(pImg)}" class="ars-product-img" alt="${escapeHtml(rev.productTitle)}" loading="lazy">` : ''}
-            <div class="ars-product-info">
-              <p class="ars-product-title">${escapeHtml(rev.productTitle)}</p>
-              <div class="ars-product-btn-text">
-                <span>View Product</span>
-                <svg class="ars-product-btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </div>
-            </div>
-          </a>
+        const rawUrl = (rev.productUrl || '').trim();
+        const hasValidUrl = rawUrl && rawUrl !== '#' && rawUrl !== '/#';
+        const innerHtml = `
+          ${pImg ? `<img src="${escapeHtml(pImg)}" class="ars-product-img" alt="${escapeHtml(rev.productTitle)}" loading="lazy">` : ''}
+          <div class="ars-product-info">
+            <p class="ars-product-title">${escapeHtml(rev.productTitle)}</p>
+            ${hasValidUrl ? `<div class="ars-product-btn-text">
+              <span>View Product</span>
+              <svg class="ars-product-btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </div>` : ''}
+          </div>
         `;
+        productBadgeHtml = hasValidUrl
+          ? `<a href="${escapeHtml(rawUrl)}" class="ars-product-row" title="View ${escapeHtml(rev.productTitle)}">${innerHtml}</a>`
+          : `<div class="ars-product-row">${innerHtml}</div>`;
       }
 
       return `
@@ -1016,6 +1019,11 @@
     }
 
     function initSlider() {
+      if (reviewsList.length === 0) {
+        root.style.display = 'none';
+        return;
+      }
+      root.style.display = '';
       track.innerHTML = reviewsList.map(renderSlide).join('');
       buildDots();
       updateNavigation();

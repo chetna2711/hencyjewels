@@ -34,9 +34,18 @@
       assign bogo_url = '/collections/buy-1-get-1-free'
     endif
 
+    assign free_units = 0
+    if settings.bogo_repeatable
+      assign free_units = eligible_qty | divided_by: 2
+    elsif eligible_qty >= 2
+      assign free_units = 1
+    endif
+
     assign progress_percent = 45
     if is_unlocked
       assign progress_percent = 100
+    elsif eligible_qty >= 2
+      assign progress_percent = 75
     endif
   -%}
 
@@ -61,10 +70,15 @@
           {{- settings.bogo_cart_unlocked_heading | default: 'Congratulations! 🎉' | escape }}
           {{ settings.bogo_cart_unlocked_text | default: 'Your Buy 1 Get 1 Free offer is available at checkout!' | escape -}}
           {%- if bogo_discount > 0 -%}
-            <span class="bogo-progress__saved"> (You save {{ bogo_discount | money_with_currency }})</span>
+            <span class="bogo-progress__saved"> (Estimated savings {{ bogo_discount | money_with_currency }})</span>
+          {%- endif -%}
+        {%- elsif eligible_qty >= 2 and free_units > 0 -%}
+          You unlocked {{ free_units }} FREE {% if free_units == 1 %}item{% else %}items{% endif %}! Add 1 more eligible piece to unlock another FREE item.
+          {%- if bogo_discount > 0 -%}
+            <span class="bogo-progress__saved"> (Estimated savings {{ bogo_discount | money_with_currency }})</span>
           {%- endif -%}
         {%- else -%}
-          You added 1 piece —
+          You added {{ eligible_qty }} {% if eligible_qty == 1 %}piece{% else %}pieces{% endif %} —
           <a href="{{ bogo_url }}" class="bogo-progress__collection-link">
             {{- settings.bogo_cart_progress_text | default: 'Add 1 more piece from Buy 1 Get 1 Free to get 1 FREE!' | escape -}}
           </a>

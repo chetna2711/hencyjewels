@@ -30,7 +30,7 @@
         "whatsapp_message": "Hello HencyJewels, I would like assistance with an inquiry.",
         "art_image": "shopify://shop_images/1df81aa3-5b17-4051-9680-7ed7be018a07.jpg",
         "art_caption_title": "Handcrafted With Passion.",
-        "art_caption_subtitle": "Karnataka , Bengaluru , 560001",
+        "art_caption_subtitle": "Bengaluru, Karnataka - 560001, India",
         "color_scheme": "",
         "bg_color": ""
       }
@@ -68,10 +68,10 @@
             "category": "CALL OR WHATSAPP",
             "title": "Customer Care",
             "value": "+91 8062177914",
-            "link": "tel:+91 8062177914",
+            "link": "tel:+918062177914",
             "description": "Product questions, order assistance and delivery support.",
             "action_label": "Start WhatsApp chat",
-            "action_url": "https://wa.me/917359215333"
+            "action_url": "https://wa.me/918062177914"
           }
         },
         "channel_9QrDMH": {
@@ -80,11 +80,11 @@
             "icon": "email",
             "category": "GENERAL ENQUIRIES",
             "title": "Business & Brand",
-            "value": "hencyjewels@gmail.com",
-            "link": "mailto:hencyjewels@gmail.com",
+            "value": "connect@hencyjewels.com",
+            "link": "mailto:connect@hencyjewels.com",
             "description": "General, business, bespoke styling, and collaboration enquiries.",
             "action_label": "Write to us",
-            "action_url": "mailto:hencyjewels@gmail.com"
+            "action_url": "mailto:connect@hencyjewels.com"
           }
         },
         "channel_TDQDEg": {
@@ -93,11 +93,11 @@
             "icon": "support",
             "category": "CUSTOMER ASSISTANCE",
             "title": "Order Support",
-            "value": "support@hencyjewels.com",
-            "link": "mailto:support@hencyjewels.com",
-            "description": "Orders, delivery updates, returns, repairs and jewellery care advice.",
+            "value": "connect@hencyjewels.com",
+            "link": "mailto:connect@hencyjewels.com",
+            "description": "Orders, delivery updates, returns and jewellery care advice.",
             "action_label": "Email support",
-            "action_url": "mailto:support@hencyjewels.com"
+            "action_url": "mailto:connect@hencyjewels.com"
           }
         },
         "channel_TzrNzN": {
@@ -106,7 +106,7 @@
             "icon": "clock",
             "category": "SERVICE HOURS",
             "title": "Monday–Saturday",
-            "value": "10:00 AM–6:00 PM IST",
+            "value": "10:00 AM - 7:00 PM IST",
             "link": "",
             "description": "Excluding public holidays. Inquiries are responded to within one business day.",
             "action_label": "",
@@ -135,11 +135,11 @@
       "settings": {
         "eyebrow": "OUR BOUTIQUE & OFFICE",
         "heading": "Visit HencyJewels",
-        "address_html": "Karnataka , Bengaluru  , 560001",
+        "address_html": "Bengaluru, Karnataka - 560001, India",
         "maps_url": "",
         "maps_button_label": "Open in Google Maps",
         "note": "Please call customer care if you need assistance locating our atelier.",
-        "map_embed_url": "https://www.google.com/maps/search/bengaluru/data=!4m2!3m1!1s0x3bae1670c9b44e6d:0xf8dfc3e8517e4fe0",
+        "map_embed_url": "https://www.google.com/maps?q=Bengaluru%2C%20Karnataka%20560001%2C%20India&output=embed",
         "color_scheme": "",
         "bg_color": ""
       }

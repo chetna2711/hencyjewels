@@ -9,7 +9,7 @@
   <div class="bogo-cart-summary">
     <div class="bogo-cart-summary__row">
       <span>Subtotal</span>
-      <span>{{ cart.total_price | money_with_currency }}</span>
+      <span>{{ cart.original_total_price | money_with_currency }}</span>
     </div>
     <div class="bogo-cart-summary__row bogo-cart-summary__row--discount">
       <span>🎁 Buy 1 Get 1 Free</span>
@@ -19,7 +19,7 @@
   <div class="totals" role="status">
     <h2 class="totals__total">{{ 'sections.cart.estimated_total' | t }}</h2>
     <p class="totals__total-value bogo-cart-summary__total">
-      <s class="bogo-cart-summary__old-total">{{ cart.total_price | money_with_currency }}</s>
+      <s class="bogo-cart-summary__old-total">{{ cart.original_total_price | money_with_currency }}</s>
       <span>{{ bogo_estimated_total | money_with_currency }}</span>
     </p>
   </div>

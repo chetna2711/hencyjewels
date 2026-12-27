@@ -733,6 +733,41 @@
       font-weight: 600 !important;
       letter-spacing: 0.02em;
       opacity: 1 !important;
+      white-space: nowrap;
+    }
+    .header--middle-left .header__inline-menu {
+      min-width: 0;
+    }
+    .header__inline-menu > .list-menu--inline {
+      flex-wrap: nowrap;
+      gap: 0.1rem;
+    }
+    @media screen and (min-width: 990px) and (max-width: 1420px) {
+      .header--middle-left {
+        grid-template-columns: auto minmax(0, 1fr) auto !important;
+        column-gap: 1.2rem;
+      }
+      .header__inline-menu .header__menu-item {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+        font-size: 1.3rem;
+      }
+      .header__heading-logo-wrapper,
+      .header__heading-logo {
+        max-width: 150px;
+        height: auto;
+      }
+    }
+    @media screen and (min-width: 990px) and (max-width: 1180px) {
+      .header__inline-menu .header__menu-item {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+        font-size: 1.2rem;
+      }
+      .header__heading-logo-wrapper,
+      .header__heading-logo {
+        max-width: 125px;
+      }
     }
     .header__inline-menu .header__menu-item:hover,
     .header__inline-menu .header__menu-item:hover span,

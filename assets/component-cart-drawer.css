@@ -345,11 +345,22 @@ cart-drawer-items {
 .cart-drawer .cart-item__media {
   grid-row: 1 / 3;
   grid-column: 1;
+  min-width: 7.5rem;
+}
+
+.cart-drawer .cart-item__image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
 }
 
 .cart-drawer .cart-item__details {
   grid-column: 2;
+  min-width: 0;
   padding-top: 1.7rem;
+  overflow-wrap: break-word;
 }
 
 .cart-drawer .cart-item__totals {
@@ -358,12 +369,15 @@ cart-drawer-items {
 
 .cart-drawer .cart-items .cart-item__quantity {
   grid-column: 2;
+  min-width: 0;
   padding-top: 0;
 }
 
 .cart-drawer .cart-item__quantity-wrapper {
+  display: flex;
   align-items: center;
-  gap: 0.4rem;
+  flex-wrap: nowrap;
+  gap: 0.6rem;
 }
 
 .cart-drawer .cart-item__name {
@@ -376,13 +390,28 @@ cart-drawer-items {
 
 .cart-drawer .cart-quantity {
   min-height: 3.6rem;
-  transform: scale(0.82);
-  transform-origin: left center;
-  width: 11rem;
+  width: 10.8rem;
+  min-width: 10.8rem;
+  transform: none;
+}
+
+.cart-drawer .cart-quantity .quantity__button {
+  width: 3.2rem;
+  min-width: 3.2rem;
+  flex-shrink: 0;
+}
+
+.cart-drawer .cart-quantity .quantity__input {
+  min-width: 3.6rem;
+  padding: 0 0.2rem;
+  font-size: 1.4rem;
+  opacity: 1;
+  color: rgb(var(--color-foreground));
 }
 
 .cart-drawer .cart-item cart-remove-button {
-  margin-left: -1.8rem;
+  margin-left: 0;
+  flex-shrink: 0;
 }
 
 .cart-drawer .cart-item cart-remove-button .button {
@@ -407,13 +436,44 @@ cart-drawer-items {
 }
 
 @media screen and (max-width: 749px) {
+  .drawer__inner {
+    width: 100%;
+    max-width: calc(100vw - 2.4rem);
+    padding: 0 1.2rem;
+    box-sizing: border-box;
+  }
+
   .cart-drawer .cart-item {
-    grid-template-columns: 7.5rem minmax(0, 1fr);
+    grid-template-columns: 7.2rem minmax(0, 1fr);
+    gap: 0.6rem 1rem;
+  }
+
+  .cart-drawer .cart-item__media {
+    width: 7.2rem;
+    min-width: 7.2rem;
   }
 
   .cart-drawer .cart-quantity {
-    transform: scale(0.76);
-    width: 10rem;
+    transform: none;
+    width: 10.2rem;
+    min-width: 10.2rem;
+  }
+
+  .cart-drawer .cart-quantity .quantity__button {
+    width: 3rem;
+    min-width: 3rem;
+  }
+
+  .cart-drawer .totals,
+  .cart-drawer .bogo-cart-summary__row {
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .cart-drawer .totals__total-value {
+    font-size: 1.5rem;
+    white-space: nowrap;
   }
 }
 

@@ -1141,7 +1141,7 @@
                   muted
                   autoplay
                   loop
-                  preload="auto"
+                  preload="metadata"
                   disablePictureInPicture
                   disableRemotePlayback
                   {% if poster_preview_url != blank %}poster="{{ poster_preview_url }}"{% endif %}
@@ -1321,7 +1321,7 @@
           <video
             class="svg-modal__video"
             playsinline
-            preload="auto"
+            preload="metadata"
             {% if loop_navigation %}loop{% endif %}
           ></video>
 

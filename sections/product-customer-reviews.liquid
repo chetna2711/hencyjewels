@@ -40,18 +40,18 @@
     <div class="cr-summary-card" id="CrSummaryCard-{{ section_id }}">
       <div class="cr-summary__left">
         <div class="cr-summary__score-box">
-          <span class="cr-summary__score" data-cr-avg-score>5.0</span>
-          <div class="cr-summary__stars" data-cr-avg-stars>
+          <span class="cr-summary__score" data-cr-avg-score>–</span>
+          <div class="cr-summary__stars" data-cr-avg-stars style="display: none;">
             <div class="cr-stars-outer">
-              <div class="cr-stars-inner" style="width: 100%;"></div>
+              <div class="cr-stars-inner" style="width: 0%;"></div>
             </div>
           </div>
           <p class="cr-summary__count-label">
             Based on <span data-cr-total-count>0</span> reviews
           </p>
-          <span class="cr-summary__recommend-badge">
+          <span class="cr-summary__recommend-badge" data-cr-recommend-badge style="display: none;">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"></path></svg>
-            98% would recommend
+            <span data-cr-recommend-text></span>
           </span>
         </div>
       </div>
@@ -1664,9 +1664,23 @@
       const count4El = sectionContainer.querySelector('[data-count-4]');
       if (count4El) count4El.textContent = starCounts[4] || 0;
 
-      const avg = total > 0 ? (sumRating / total).toFixed(1) : '5.0';
+      const avg = total > 0 ? (sumRating / total).toFixed(1) : '–';
       if (avgScoreEl) avgScoreEl.textContent = avg;
-      if (avgStarsEl) avgStarsEl.style.width = ((parseFloat(avg) / 5) * 100) + '%';
+      const avgStarsWrap = sectionContainer.querySelector('[data-cr-avg-stars]');
+      if (avgStarsWrap) avgStarsWrap.style.display = total > 0 ? '' : 'none';
+      if (avgStarsEl) avgStarsEl.style.width = total > 0 ? ((parseFloat(avg) / 5) * 100) + '%' : '0%';
+      const recBadgeEl = sectionContainer.querySelector('[data-cr-recommend-badge]');
+      const recTextEl = sectionContainer.querySelector('[data-cr-recommend-text]');
+      if (recBadgeEl && recTextEl) {
+        if (total > 0) {
+          const recCount = (starCounts[4] || 0) + (starCounts[5] || 0);
+          const recPct = Math.round((recCount / total) * 100);
+          recTextEl.textContent = recPct + '% would recommend';
+          recBadgeEl.style.display = '';
+        } else {
+          recBadgeEl.style.display = 'none';
+        }
+      }
 
       // Update Breakdown Bars
       for (let s = 1; s <= 5; s++) {

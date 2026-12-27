@@ -4083,7 +4083,7 @@ body.bogo-popup-open {
 .bogo-popup {
   position: fixed;
   inset: 0;
-  z-index: 1100;
+  z-index: 1200;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4093,8 +4093,8 @@ body.bogo-popup-open {
 .bogo-popup__backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(18, 12, 8, 0.62);
-  backdrop-filter: blur(2px);
+  background: rgba(18, 12, 8, 0.78);
+  backdrop-filter: blur(3px);
   opacity: 0;
   transition: opacity 0.25s ease;
 }

@@ -19,7 +19,7 @@
       assign is_item_bogo = is_item_bogo_str | strip
       if is_item_bogo == 'true'
         assign eligible_qty = eligible_qty | plus: item.quantity
-        assign padded_price = item.final_price | prepend: '000000000000' | slice: -12, 12
+        assign padded_price = item.original_price | prepend: '000000000000' | slice: -12, 12
         assign unit_entry = padded_price | append: '|' | append: forloop.index
         for q in (1..item.quantity)
           if unit_entries != blank
@@ -64,9 +64,19 @@
     endif
   endif
 
-  assign estimated_total = cart.total_price | minus: bogo_discount
-  if estimated_total < 0
-    assign estimated_total = 0
+  assign has_shopify_discount = false
+  if cart.total_discount > 0
+    assign has_shopify_discount = true
+  endif
+
+  if has_shopify_discount
+    assign bogo_discount = cart.total_discount
+    assign estimated_total = cart.total_price
+  else
+    assign estimated_total = cart.total_price | minus: bogo_discount
+    if estimated_total < 0
+      assign estimated_total = 0
+    endif
   endif
 
   echo eligible_qty | append: '::' | append: is_unlocked | append: '::' | append: bogo_discount | append: '::' | append: estimated_total | append: '::' | append: free_indices_csv

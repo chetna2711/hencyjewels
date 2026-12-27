@@ -104,7 +104,10 @@
 }
 
 .facet-filters__sort {
+  -webkit-appearance: none;
+  appearance: none;
   background-color: transparent;
+  background-image: none;
   border: 0;
   border-radius: 0;
   font-size: 1.4rem;

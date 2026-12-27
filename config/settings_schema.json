@@ -1558,7 +1558,7 @@
         "type": "text",
         "id": "social_whatsapp_link",
         "label": "WhatsApp link",
-        "placeholder": "https://wa.me/919876543210"
+        "placeholder": "https://wa.me/918062177914"
       }
     ]
   },
@@ -1677,19 +1677,19 @@
         "type": "text",
         "id": "contact_email",
         "label": "Support email",
-        "default": "support@hencyjewels.com"
+        "default": "connect@hencyjewels.com"
       },
       {
         "type": "text",
         "id": "contact_phone",
         "label": "Support phone",
-        "default": "+91 98765 43210"
+        "default": "+91 8062177914"
       },
       {
         "type": "text",
         "id": "contact_whatsapp",
         "label": "WhatsApp number",
-        "default": "+91 98765 43210"
+        "default": "+91 8062177914"
       },
       {
         "type": "textarea",
@@ -1708,7 +1708,7 @@
         "type": "textarea",
         "id": "contact_address",
         "label": "Support address",
-        "default": "68, Ambika Nagar Society, Mahadev Chowk, Mota Varachha, Surat, Gujarat - 394101, India"
+        "default": "Bengaluru, Karnataka - 560001, India"
       },
       {
         "type": "checkbox",

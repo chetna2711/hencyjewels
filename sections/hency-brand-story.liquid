@@ -2,18 +2,18 @@
 
 {%- style -%}
   #HencyBrandStory-{{ section.id }} {
-    --story-pt: calc(var(--spacing-sections-mobile, 0px)) / 2);
-    --story-pb: calc(var(--spacing-sections-mobile, 0px)) / 2);
+    --story-pt: calc(var(--spacing-sections-mobile, 0px) / 2);
+    --story-pb: calc(var(--spacing-sections-mobile, 0px) / 2);
     {%- if section.settings.bg_color != blank -%}
+      background-color: {{ section.settings.bg_color }};
+    {%- endif -%}
+  }
 
   @media screen and (min-width: 750px) {
     #HencyBrandStory-{{ section.id }} {
-      --story-pt: calc(var(--spacing-sections-desktop, 0px)) / 2);
-      --story-pb: calc(var(--spacing-sections-desktop, 0px)) / 2);
+      --story-pt: calc(var(--spacing-sections-desktop, 0px) / 2);
+      --story-pb: calc(var(--spacing-sections-desktop, 0px) / 2);
     }
-  }
-      background-color: {{ section.settings.bg_color }};
-    {%- endif -%}
   }
 {%- endstyle -%}
 
@@ -157,7 +157,7 @@
           "type": "richtext",
           "id": "content",
           "label": "Story description",
-          "default": "<p>HencyJewels is a modern fine-jewellery house dedicated to creating lightweight gold and certified diamond jewellery for women celebrating their milestones and building their own identity. Every piece is thoughtfully conceptualized to transition seamlessly from morning boardroom meetings to evening celebrations.</p>"
+          "default": "<p>Hency Jewels is an online imitation and fashion jewellery store offering stylish, lightweight pieces designed for everyday wear, festive occasions and gifting — crafted with base metals, gold-tone plating and decorative stones (not real gold or silver).</p>"
         },
         {
           "type": "text",
@@ -180,9 +180,9 @@
           "type": "story",
           "settings": {
             "eyebrow": "ABOUT US",
-            "heading": "Crafting Fine Jewellery for Every Milestone",
+            "heading": "Modern Imitation Jewellery for Every Milestone",
             "layout": "image_first",
-            "content": "<p>HencyJewels is a modern fine-jewellery house creating lightweight gold, bridal and certified diamond jewellery for women who celebrate their milestones with pride. Our minimalist designs fit naturally into everyday life—from work meetings and family gatherings to grand evenings out. With thoughtful design, clear product disclosures and honest value, we make choosing fine jewellery feel as comfortable as wearing it.</p>"
+            "content": "<p>Hency Jewels is an online imitation and fashion jewellery store offering stylish mangalsutras, necklaces, earrings, bracelets and rings crafted with base metals, gold-tone plating and decorative stones — designed for everyday comfort and festive looks.</p>"
           }
         },
         {
@@ -201,7 +201,7 @@
             "eyebrow": "OUR PHILOSOPHY",
             "heading": "Purity, Transparency & Ethical Artistry",
             "layout": "image_first",
-            "content": "<p>We believe fine jewellery should feel personal, comfortable and completely authentic. Our approach centres on lightweight designs, understated elegance and ethical sourcing. We also believe confidence in a purchase begins with absolute clarity: BIS hallmarked gold, disclosed stone weights, certified diamond reports and lifetime after-sales care.</p>"
+            "content": "<p>We believe imitation jewellery should feel comfortable, stylish and transparent. Every Hency Jewels piece is crafted with base metals, gold-tone plating and decorative stones — clearly disclosed so you know exactly what you are ordering.<\/p>"
           }
         }
       ]

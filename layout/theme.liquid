@@ -60,10 +60,10 @@
     <script src="{{ 'standard-actions-override.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'wishlist.js' | asset_url }}" defer="defer"></script>
     {{ 'wishlist.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
     {%- if settings.card_style == 'standard' -%}
       {{ 'quick-add.css' | asset_url | stylesheet_tag }}
       <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
-      <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
 
     {%- if settings.animations_reveal_on_scroll -%}
@@ -440,6 +440,6 @@
     {%- if settings.cart_type == 'drawer' -%}
       <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
+    <script async src="https://tracker.wigzopush.com/shopify.js?orgtoken=D-QCk8AKSTmWnlWimUDVGA"></script>
   </body>
-  <script async src="https://tracker.wigzopush.com/shopify.js?orgtoken=D-QCk8AKSTmWnlWimUDVGA"></script>
 </html>

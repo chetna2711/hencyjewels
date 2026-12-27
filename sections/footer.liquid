@@ -411,6 +411,11 @@
           <div class="footer__payment">
             <span class="visually-hidden">{{ 'sections.footer.payment' | t }}</span>
             <ul class="list list-payment" role="list">
+              <li class="list-payment__item" title="UPI Payments Accepted">
+                <span style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.35rem 0.85rem;border:1px solid #d4c5ab;border-radius:4px;background:#faf8f3;color:#1f0e08;font-size:1.1rem;font-weight:700;letter-spacing:0.04em;line-height:1;">
+                  UPI • GPay • PhonePe • Paytm
+                </span>
+              </li>
               {%- for type in shop.enabled_payment_types -%}
                 <li class="list-payment__item">
                   {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}
