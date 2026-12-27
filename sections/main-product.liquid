@@ -966,7 +966,7 @@
               {{- 'icon-close.svg' | inline_asset_content -}}
             </button>
             <div class="product-popup-modal__content-info">
-              <h1 class="h2">{{ block.settings.page.title | escape }}</h1>
+              <h2 class="h2">{{ block.settings.page.title | escape }}</h2>
               {{ block.settings.page.content }}
             </div>
           </div>
@@ -1134,6 +1134,9 @@
       const stickyBar = document.getElementById('StickyAtc-{{ section.id }}');
       const mainBtn = document.getElementById('ProductSubmitButton-{{ section.id }}');
       if (!stickyBar || !mainBtn) return;
+      if (stickyBar.parentElement !== document.body) {
+        document.body.appendChild(stickyBar);
+      }
       const trigger = stickyBar.querySelector('[data-sticky-atc-trigger]');
       if (trigger) {
         trigger.addEventListener('click', function() {
@@ -1141,16 +1144,27 @@
           mainBtn.click();
         });
       }
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver(function(entries) {
-          const entry = entries[0];
-          const isMobile = window.innerWidth < 750;
-          const show = isMobile && !entry.isIntersecting && entry.boundingClientRect.top < 0;
-          stickyBar.classList.toggle('is-visible', show);
-          stickyBar.setAttribute('aria-hidden', show ? 'false' : 'true');
-          document.body.classList.toggle('has-sticky-atc', show);
-        }, { threshold: 0 });
-        io.observe(mainBtn);
+      let ticking = false;
+      function updateStickyVisibility() {
+        ticking = false;
+        const isMobile = window.innerWidth < 750;
+        const rect = mainBtn.getBoundingClientRect();
+        const show = isMobile && rect.bottom < 0;
+        stickyBar.classList.toggle('is-visible', show);
+        stickyBar.setAttribute('aria-hidden', show ? 'false' : 'true');
+        document.body.classList.toggle('has-sticky-atc', show);
+      }
+      function onScrollOrResize() {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(updateStickyVisibility);
+      }
+      window.addEventListener('scroll', onScrollOrResize, { passive: true });
+      window.addEventListener('resize', onScrollOrResize, { passive: true });
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', updateStickyVisibility, { once: true });
+      } else {
+        updateStickyVisibility();
       }
     })();
   </script>

@@ -438,9 +438,10 @@ cart-drawer-items {
 @media screen and (max-width: 749px) {
   .drawer__inner {
     width: 100%;
-    max-width: calc(100vw - 2.4rem);
+    max-width: calc(100vw - 1.6rem);
     padding: 0 1.2rem;
     box-sizing: border-box;
+    overflow-x: hidden;
   }
 
   .cart-drawer .cart-item {
@@ -466,14 +467,30 @@ cart-drawer-items {
 
   .cart-drawer .totals,
   .cart-drawer .bogo-cart-summary__row {
-    gap: 0.8rem;
+    gap: 0.6rem;
     flex-wrap: wrap;
     min-width: 0;
+    max-width: 100%;
+    font-size: 1.3rem;
+    padding-right: 0.2rem;
+    box-sizing: border-box;
+  }
+
+  .cart-drawer .totals__total {
+    font-size: 1.45rem;
+    margin: 0;
   }
 
   .cart-drawer .totals__total-value {
-    font-size: 1.5rem;
-    white-space: nowrap;
+    font-size: 1.35rem;
+    white-space: normal;
+    text-align: right;
+    overflow-wrap: break-word;
+    margin: 0;
+  }
+
+  .cart-drawer .bogo-cart-summary__old-total {
+    font-size: 1.2rem;
   }
 }
 

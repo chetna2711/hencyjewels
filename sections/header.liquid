@@ -1275,11 +1275,17 @@
 
 <script type="application/ld+json">
   {
-    "@context": "http://schema.org",
+    "@context": "https://schema.org",
     "@type": "Organization",
     "name": {{ shop.name | json }},
     {% if settings.logo %}
       "logo": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }},
+    {% endif %}
+    {% if settings.contact_email != blank %}
+      "email": {{ settings.contact_email | json }},
+    {% endif %}
+    {% if settings.contact_whatsapp != blank %}
+      "telephone": {{ settings.contact_whatsapp | json }},
     {% endif %}
     "sameAs": [
       {{ settings.social_twitter_link | json }},

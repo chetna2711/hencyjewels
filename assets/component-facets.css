@@ -103,11 +103,14 @@
   margin-left: 2.5rem;
 }
 
-.facet-filters__sort {
-  -webkit-appearance: none;
-  appearance: none;
+.facet-filters__sort,
+.facet-filters__field select.select__select,
+.mobile-facets__sort select.select__select {
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
   background-color: transparent;
-  background-image: none;
+  background-image: none !important;
   border: 0;
   border-radius: 0;
   font-size: 1.4rem;
@@ -116,6 +119,10 @@
   margin: 0;
   padding-left: 0;
   padding-right: 1.75rem;
+}
+
+.facet-filters__sort::-ms-expand {
+  display: none;
 }
 
 .facet-filters__sort + .icon-caret {

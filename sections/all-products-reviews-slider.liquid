@@ -727,6 +727,11 @@
     transform: translateY(-50%);
     z-index: 5;
   }
+  #AllReviewsSlider-{{ section_id }} .ars-arrow--side:hover:not(:disabled),
+  #AllReviewsSlider-{{ section_id }} .ars-arrow--side:active:not(:disabled),
+  #AllReviewsSlider-{{ section_id }} .ars-arrow--side:focus-visible:not(:disabled) {
+    transform: translateY(-50%) scale(1.08);
+  }
   #AllReviewsSlider-{{ section_id }} .ars-arrow--side.ars-arrow--prev {
     left: -1.8rem;
   }

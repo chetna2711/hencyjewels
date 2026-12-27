@@ -2198,30 +2198,28 @@
       }
     });
 
-    // Google Schema.org Structured Data
+    // Google Schema.org Structured Data — merge aggregateRating into Shopify's primary Product JSON-LD
     function injectSeoSchema(avg, count) {
-      if (parseInt(count, 10) <= 0) return;
-      const scriptId = 'cr-seo-schema-' + productId;
-      let existing = document.getElementById(scriptId);
-      if (!existing) {
-        existing = document.createElement('script');
-        existing.id = scriptId;
-        existing.type = 'application/ld+json';
-        document.head.appendChild(existing);
-      }
-      const schemaData = {
-        "@context": "https://schema.org/",
-        "@type": "Product",
-        "name": sectionContainer.dataset.productTitle || "",
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": avg,
-          "reviewCount": count,
-          "bestRating": "5",
-          "worstRating": "1"
-        }
+      const reviewCount = parseInt(count, 10);
+      if (isNaN(reviewCount) || reviewCount <= 0) return;
+      const aggregateRating = {
+        "@type": "AggregateRating",
+        "ratingValue": String(avg),
+        "reviewCount": String(reviewCount),
+        "bestRating": "5",
+        "worstRating": "1"
       };
-      existing.textContent = JSON.stringify(schemaData);
+      const ldScripts = document.querySelectorAll('script[type="application/ld+json"]');
+      for (let i = 0; i < ldScripts.length; i++) {
+        try {
+          const parsed = JSON.parse(ldScripts[i].textContent || '');
+          if (parsed && parsed['@type'] === 'Product') {
+            parsed.aggregateRating = aggregateRating;
+            ldScripts[i].textContent = JSON.stringify(parsed);
+            return;
+          }
+        } catch (e) {}
+      }
     }
 
     // Initial Execution

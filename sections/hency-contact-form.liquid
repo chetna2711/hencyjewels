@@ -39,11 +39,11 @@
         {%- if form.posted_successfully? -%}
           <div class="form-status form-status--success form__message" tabindex="-1" autofocus style="background: #eef8f1; color: #1b6336; border: 1px solid #c2e6cc; padding: 1.6rem 2rem; border-radius: 4px; margin-bottom: 2.4rem; display: flex; align-items: center; gap: 1rem; font-size: 1.45rem;">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-            <span>{{ 'templates.contact.form.post_success' | default: 'Thank you for contacting HencyJewels. Our specialist will respond shortly.' }}</span>
+            <span>{{ 'templates.contact.form.post_success' | t }}</span>
           </div>
         {%- elsif form.errors -%}
           <div class="form__message" tabindex="-1" autofocus style="background: #fdf2f2; color: #991b1b; border: 1px solid #fecaca; padding: 1.6rem 2rem; border-radius: 4px; margin-bottom: 2.4rem; font-size: 1.45rem;">
-            <h3 style="font-size: 1.5rem; margin: 0 0 0.8rem; color: #991b1b;">{{ 'templates.contact.form.error_heading' | default: 'Please adjust the following:' }}</h3>
+            <h3 style="font-size: 1.5rem; margin: 0 0 0.8rem; color: #991b1b;">{{ 'templates.contact.form.error_heading' | t }}</h3>
             <ul style="margin: 0; padding-left: 2rem;">
               {%- for error in form.errors -%}
                 <li>
@@ -62,13 +62,13 @@
 
         <div class="hency-form-grid">
           <div class="hency-field">
-            <label for="ContactForm-name">{{ 'templates.contact.form.name' | default: 'Full name' }} <span aria-hidden="true">*</span></label>
+            <label for="ContactForm-name">{{ 'templates.contact.form.name' | t }} <span aria-hidden="true">*</span></label>
             <input
               class="hency-input"
               autocomplete="name"
               type="text"
               id="ContactForm-name"
-              name="contact[{{ 'templates.contact.form.name' | default: 'name' }}]"
+              name="contact[{{ 'templates.contact.form.name' | t }}]"
               value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
               placeholder="Enter your full name"
               required
@@ -76,13 +76,13 @@
           </div>
 
           <div class="hency-field">
-            <label for="ContactForm-phone">{{ 'templates.contact.form.phone' | default: 'Mobile number' }} <span aria-hidden="true">*</span></label>
+            <label for="ContactForm-phone">{{ 'templates.contact.form.phone' | t }} <span aria-hidden="true">*</span></label>
             <input
               type="tel"
               id="ContactForm-phone"
               class="hency-input"
               autocomplete="tel"
-              name="contact[{{ 'templates.contact.form.phone' | default: 'phone' }}]"
+              name="contact[{{ 'templates.contact.form.phone' | t }}]"
               pattern="[0-9+() -]{10,18}"
               value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
               placeholder="Enter your contact number"
@@ -91,7 +91,7 @@
           </div>
 
           <div class="hency-field">
-            <label for="ContactForm-email">{{ 'templates.contact.form.email' | default: 'Email address' }} <span aria-hidden="true">*</span></label>
+            <label for="ContactForm-email">{{ 'templates.contact.form.email' | t }} <span aria-hidden="true">*</span></label>
             <input
               type="email"
               id="ContactForm-email"
@@ -137,12 +137,12 @@
           </div>
 
           <div class="hency-field hency-form-field--wide">
-            <label for="ContactForm-body">{{ 'templates.contact.form.comment' | default: 'How can we help?' }} <span aria-hidden="true">*</span></label>
+            <label for="ContactForm-body">{{ 'templates.contact.form.comment' | t }} <span aria-hidden="true">*</span></label>
             <textarea
               rows="6"
               id="ContactForm-body"
               class="hency-textarea"
-              name="contact[{{ 'templates.contact.form.comment' | default: 'body' }}]"
+              name="contact[{{ 'templates.contact.form.comment' | t }}]"
               placeholder="Write your message with any specific jewellery or custom design details..."
               required
             >{{- form.body -}}</textarea>

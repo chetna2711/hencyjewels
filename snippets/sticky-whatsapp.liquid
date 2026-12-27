@@ -116,6 +116,11 @@
       }
     }
 
+    /* Hide floating WhatsApp on Cart page so it never overlaps BUY NOW */
+    body:has(main[data-template="cart"]) .sticky-whatsapp-btn {
+      display: none !important;
+    }
+
     @media screen and (max-width: 749px) {
       .sticky-whatsapp-btn {
         bottom: 18px;
@@ -125,6 +130,10 @@
       }
       body.has-sticky-atc .sticky-whatsapp-btn {
         bottom: 86px;
+      }
+      /* Keep collection cards' bottom-right Add to cart buttons clear of WhatsApp */
+      body:has(main[data-template="collection"]) .content-for-layout {
+        padding-bottom: 72px;
       }
       .sticky-whatsapp-btn__icon svg {
         width: 24px;

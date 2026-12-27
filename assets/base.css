@@ -3902,6 +3902,20 @@ body.menu-drawer-open {
   margin: 0 -1.5rem 0.8rem;
 }
 
+@media screen and (max-width: 749px) {
+  .bogo-progress--drawer {
+    margin: 0 -1.2rem 0.8rem;
+    padding: 1rem 1.2rem 1.1rem;
+  }
+
+  .bogo-progress__heading {
+    font-size: 1.2rem;
+    line-height: 1.38;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+}
+
 .bogo-progress--page {
   border: 1px solid rgba(197, 160, 89, 0.45);
   border-radius: 8px;

@@ -86,8 +86,9 @@
 
 .price--on-sale .price-item--regular {
   text-decoration: line-through;
-  color: rgba(var(--color-foreground), 0.75);
-  font-size: 1.3rem;
+  color: #4f463d;
+  font-size: 1.45rem;
+  font-weight: 500;
 }
 
 .unit-price {
